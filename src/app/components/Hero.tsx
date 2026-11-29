@@ -10,7 +10,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-[#121212] text-white"
+      className={`${antonio.className} relative isolate overflow-hidden bg-[#121212] text-white`}
     >
       <div
         aria-hidden="true"
@@ -23,48 +23,79 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.54)_58%,rgba(0,0,0,.62))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.52)_58%,rgba(0,0,0,.68))]"
       />
 
-      <div
-        className={`${antonio.className} relative mx-auto w-[calc(100%-3rem)] max-w-[1120px] pb-16 pt-28 sm:pt-32 lg:min-h-[644px] lg:pt-[132px]`}
-      >
-        <p className="mb-5 flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.04em]">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-[#5787FF]"
-          />
-          Discover Qure Vista
-        </p>
+      <div className="relative mx-auto flex min-h-[560px] max-w-[1166px] flex-col items-start justify-center gap-8 px-6 pb-14 pt-28 sm:px-8 lg:min-h-[636px] lg:flex-row lg:items-center lg:justify-start lg:gap-0 lg:pb-16 lg:pt-24">
+        <div className="min-w-0">
+          <p className="mb-5 flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.04em]">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-[#5787FF]"
+            />
+            Discover Qure Vista
+          </p>
 
-        <h1
-          id="hero-title"
-          className="max-w-[790px] text-[clamp(3rem,10.5vw,8rem)] font-bold uppercase leading-[1.04] tracking-[-0.045em] lg:text-[clamp(5rem,9.4vw,8rem)]"
-        >
-          <span className="block lg:whitespace-nowrap">Graphic Design</span>
-          <span className="mt-2 block text-[#5787FF]">Agency</span>
-        </h1>
+          <h1
+            id="hero-title"
+            className="text-[clamp(2.5rem,10.3vw,6.5rem)] font-bold uppercase leading-[0.99] tracking-[-0.045em] lg:text-[clamp(5rem,9.6vw,8rem)]"
+          >
+            <span className="block lg:whitespace-nowrap">Graphic Design</span>
+            <span className="mt-2 block text-[#5787FF]">Agency</span>
+          </h1>
 
-        <a
-          href="#portfolio"
-          className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#4f8ef7] px-9 text-base font-bold uppercase tracking-widest text-white transition-all duration-200 hover:bg-[#2d6fdf] hover:shadow-lg hover:shadow-[#4f8ef7]/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF]"
-        >
-          View Our Work
-        </a>
+          <a
+            href="#portfolio"
+            className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full border border-[#5787FF] bg-black/35 px-9 text-base font-bold uppercase tracking-wide transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF]"
+          >
+            View Our Work
+          </a>
+        </div>
 
         <div
           id="brand"
-          className="mt-7 flex w-fit scroll-mt-8 items-center gap-4 lg:absolute lg:right-[8%] lg:top-[235px] lg:mt-0 lg:flex-col lg:gap-2.5"
+          className="relative grid size-36 shrink-0 place-items-center lg:absolute lg:right-[11%] lg:top-1/2 lg:size-44 lg:-translate-y-1/2"
         >
-          <span
+          <svg
+            viewBox="0 0 180 180"
             aria-hidden="true"
-            className="grid size-[88px] shrink-0 place-items-center rounded-full border border-[#5787FF] bg-black/20 text-4xl font-bold text-[#5787FF]"
+            focusable="false"
+            className="pointer-events-none absolute inset-0 h-full w-full motion-safe:animate-[spin_18s_linear_infinite]"
           >
-            QV
-          </span>
-          <p className="max-w-[190px] text-sm font-semibold uppercase leading-relaxed tracking-[0.12em] text-white lg:text-center">
-            Designs That Define Your Brand
-          </p>
+            <defs>
+              <path
+                id="qure-vista-hero-ring"
+                d="M 90,90 m -70,0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0"
+              />
+            </defs>
+
+            <text
+              fill="currentColor"
+              fontSize="16"
+              fontWeight="700"
+              textAnchor="middle"
+              textLength="420"
+              lengthAdjust="spacing"
+            >
+              <textPath href="#qure-vista-hero-ring" startOffset="50%">
+                GRAPHIC DESIGN AGENCY · QURE VISTA ·
+              </textPath>
+            </text>
+          </svg>
+
+          <a
+            href="#showreel"
+            aria-label="View the Qure Vista showreel"
+            className="group relative z-10 grid size-[74px] place-items-center rounded-full border border-[#5787FF] bg-black/35 text-[#5787FF] transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF] lg:size-[92px]"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 32 32"
+              className="ml-1 size-8 fill-current lg:size-10"
+            >
+              <path d="M8 4.5a1.8 1.8 0 0 1 2.8-1.5l18 11.5a1.8 1.8 0 0 1 0 3l-18 11.5A1.8 1.8 0 0 1 8 27.5z" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

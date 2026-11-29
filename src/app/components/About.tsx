@@ -1,166 +1,173 @@
 "use client";
 
-import { useState } from "react";
+import { Antonio } from "next/font/google";
+import { useId, useRef } from "react";
 
-export default function About() {
-  const [videoOpen, setVideoOpen] = useState(false);
+const antonio = Antonio({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+const studioImage =
+  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=85";
+
+export default function About({ videoSrc }: { videoSrc?: string }) {
+  const id = useId();
+  const clipId = `${id}-photo-cutout`;
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
-    <section id="about" className="w-full bg-white py-20 lg:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <section
+      id="about"
+      aria-labelledby={`${id}-title`}
+      className="bg-white py-12 text-black lg:py-16"
+    >
+      <div className="mx-auto grid max-w-[1164px] items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,451px)] lg:gap-16">
+        <div>
+          <p
+  className={`${antonio.className} mb-4 flex items-center gap-2.5 text-base font-bold uppercase leading-none tracking-[0.04em] text-black`}
+>
+  <span
+    aria-hidden="true"
+    className="size-1.5 shrink-0 rounded-full bg-[#4f8ef7]"
+  />
+  About Us
+</p>
+          <h2
+            id={`${id}-title`}
+            className={`${antonio.className} text-[clamp(2.5rem,5.6vw,4.5rem)] font-bold uppercase leading-[1.06] tracking-[-0.035em]`}
+          >
+            <span className="block text-[#4f8ef7]">Crafting Brands</span>
+            <span className="block">With Purpose</span>
+          </h2>
 
-          {/* ── LEFT: Text block ── */}
-          <div>
-            {/* Eyebrow */}
-            <p className="flex items-center gap-2 mb-5">
-              <span className="block w-2 h-2 rounded-full bg-[#4f8ef7]" />
-              <span className="text-[#4f8ef7] text-xs font-semibold tracking-[0.3em] uppercase">
-                About Us
-              </span>
-            </p>
+          <p className="mt-5 max-w-[520px] text-base leading-[1.85] text-neutral-600">
+            We are a graphic design studio obsessed with turning ideas into
+            iconic visuals. From brand identities and packaging to social
+            graphics and print, every pixel we place is built to make your
+            business unmistakable — online and in the real world.
+          </p>
 
-            {/* Headline */}
-            <h2 className="font-black uppercase leading-none tracking-tight mb-6">
-              {/* Line 1 — royal blue (matches Hero line 2) */}
-              <span
-                className="block text-[#4f8ef7]"
-                style={{ fontSize: "clamp(2rem, 5vw, 3.75rem)" }}
-              >
-                Crafting Brands
-              </span>
-              {/* Line 2 — deep navy */}
-              <span
-                className="block text-[#081437]"
-                style={{ fontSize: "clamp(2rem, 5vw, 3.75rem)" }}
-              >
-                With Purpose
-              </span>
-            </h2>
-
-            {/* Body */}
-            <p className="text-slate-500 text-base leading-relaxed max-w-md mb-10">
-              We are a graphic design studio obsessed with turning ideas into
-              iconic visuals. From brand identities and packaging to social
-              graphics and print, every pixel we place is built to make your
-              business unmistakable — online and in the real world.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-5">
-              {/* Primary button */}
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-[#4f8ef7] text-white text-sm font-bold tracking-widest uppercase transition-all duration-200 hover:bg-[#2d6fdf] hover:shadow-lg hover:shadow-[#4f8ef7]/30"
-              >
-                Our Services
-              </a>
-
-              {/* Phone link */}
-              <a
-                href="tel:+123456789"
-                className="inline-flex items-center gap-3 text-[#081437] hover:text-[#4f8ef7] transition-colors duration-200 group"
-              >
-                {/* Phone icon circle */}
-                <span className="flex items-center justify-center w-11 h-11 rounded-full border-2 border-[#081437]/15 group-hover:border-[#4f8ef7] transition-colors duration-200">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-4 h-4"
-                  >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 5.37 5.37l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </span>
-                <span className="text-sm font-semibold tracking-wide">
-                  +1 234 567 8910
-                </span>
-              </a>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Image + Watch Video ── */}
-          <div className="relative">
-            {/* Main image — rounded corners, slight navy tint overlay */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-[#081437]/20 aspect-[4/3]">
-              {/* Background photo: designers collaborating in studio */}
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80')",
-                }}
-              />
-              {/* Navy tint overlay — lighter than hero so image reads clearly */}
-              <div
-                className="absolute inset-0"
-                style={{ background: "rgba(8,20,55,0.45)" }}
-              />
-
-              {/* Corner accent — top-right navy square peek */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#4f8ef7]/10 rounded-bl-3xl" />
-            </div>
-
-            {/* Watch Video pill — overlapping bottom-left of image */}
-            <button
-              onClick={() => setVideoOpen(true)}
-              className="absolute -bottom-5 left-6 flex items-center gap-4 bg-[#081437] text-white rounded-full pl-2 pr-7 py-2 shadow-xl hover:bg-[#0d2252] transition-colors duration-200 group"
+          <div
+            className={`${antonio.className} mt-5 flex flex-wrap items-center gap-4`}
+          >
+            <a
+              href="#services"
+              className="inline-flex min-h-14 min-w-[151px] items-center justify-center rounded-full bg-[#4f8ef7] px-7 font-bold uppercase text-black transition-colors hover:bg-[#6da2fa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
             >
-              {/* Play circle */}
-              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#4f8ef7] group-hover:bg-[#2d6fdf] transition-colors duration-200 shrink-0">
+              Our Services
+            </a>
+
+            <a
+              href="tel:+12345678910"
+              className="group inline-flex items-center gap-3 text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
+            >
+              <span className="grid size-14 place-items-center rounded-full bg-neutral-100 transition-colors group-hover:bg-blue-100">
                 <svg
-                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                   viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-4 h-4 translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="size-5"
                 >
-                  <path d="M8 5v14l11-7z" />
+                  <path d="M5 3h4l2 5-2.5 1.5a13 13 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10.16 21 3 13.84 3 5a2 2 0 0 1 2-2Z" />
                 </svg>
               </span>
-              <span className="text-xs font-bold tracking-widest uppercase">
-                Watch Video
-              </span>
-            </button>
+              +1 234 567 8910
+            </a>
+          </div>
+        </div>
 
-            {/* Decorative floating dot grid — top-right */}
+        <div className="relative aspect-[451/376] w-full max-w-[451px]">
+          <svg
+            aria-hidden="true"
+            width="0"
+            height="0"
+            className="pointer-events-none absolute"
+          >
+            <defs>
+              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                <path d="
+                  M .048 0 H .952 Q 1 0 1 .058
+                  V .942 Q 1 1 .952 1
+                  H .234 Q .186 1 .186 .942
+                  V .902 Q .186 .777 .083 .777
+                  H .048 Q 0 .777 0 .719
+                  V .058 Q 0 0 .048 0 Z
+                " />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div
+            className="absolute inset-0 bg-neutral-900"
+            style={{ clipPath: `url(#${clipId})` }}
+          >
             <div
-              className="absolute -top-6 -right-6 w-28 h-28 opacity-20 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, #4f8ef7 1px, transparent 1px)",
-                backgroundSize: "10px 10px",
-              }}
+              aria-hidden="true"
+              className="absolute inset-0 bg-cover bg-center grayscale"
+              style={{ backgroundImage: `url("${studioImage}")` }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/20"
             />
           </div>
+
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => dialogRef.current?.showModal()}
+            className={`${antonio.className} group absolute inset-x-0 bottom-0 h-[21%] cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]`}
+          >
+            <span className="absolute bottom-[11%] left-[2%] grid aspect-square w-[13.3%] place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-[#4f8ef7] group-hover:text-black">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                className="ml-0.5 w-[39%]"
+              >
+                <path d="M8 5v14l12-7L8 5Z" />
+              </svg>
+            </span>
+
+            <span className="absolute left-[23.3%] top-1/2 -translate-y-1/2 text-sm font-bold uppercase text-white transition-colors group-hover:text-[#8bb3ff] sm:text-lg">
+              Watch Video
+            </span>
+          </button>
         </div>
       </div>
 
-      {/* ── Lightbox placeholder ── */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-6"
-          onClick={() => setVideoOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-3xl aspect-video bg-[#081437] rounded-2xl flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
+      <dialog
+        ref={dialogRef}
+        aria-label="Qure Vista showreel"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl bg-neutral-950 p-0 text-white backdrop:bg-black/80"
+        onClose={() => dialogRef.current?.querySelector("video")?.pause()}
+      >
+        <div className="flex justify-end p-2">
+          <button
+            type="button"
+            aria-label="Close video"
+            onClick={() => dialogRef.current?.close()}
+            className="grid size-10 place-items-center rounded-full text-2xl hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
           >
-            <p className="text-white/60 text-sm tracking-widest uppercase">
-              Video coming soon
-            </p>
-            <button
-              onClick={() => setVideoOpen(false)}
-              className="absolute top-4 right-4 text-white/60 hover:text-white text-2xl leading-none"
-            >
-              ✕
-            </button>
-          </div>
+            ×
+          </button>
         </div>
-      )}
+
+        {videoSrc ? (
+          <video src={videoSrc} controls playsInline className="w-full" />
+        ) : (
+          <p className="grid aspect-video place-items-center px-6 text-neutral-300">
+            Video coming soon
+          </p>
+        )}
+      </dialog>
     </section>
   );
 }

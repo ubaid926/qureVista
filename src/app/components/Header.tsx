@@ -46,6 +46,7 @@ export default function Header() {
       { label: "Services",  href: "#services" },
       { label: "Portfolio", href: "#portfolio" },
       { label: "Team",      href: "#team" },
+      { label: "Blog",      href: "#blog" },
       { label: "Contact",   href: "#contact" },
     ].map(({ label, href }) => (
       <li key={label}>

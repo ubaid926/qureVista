@@ -102,18 +102,20 @@ export default function Blog() {
                 {post.category}
               </span>
 
-              {/* Bottom: title + date badge */}
-              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-5 gap-3">
-                <h3 className="text-white font-black uppercase text-sm leading-snug tracking-wide max-w-[75%]">
+              {/* Bottom: title + notched date badge */}
+              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between pl-5 pr-0 pb-0 gap-3">
+                <h3 className="text-white font-black uppercase text-sm leading-snug tracking-wide pb-5 max-w-[72%]">
                   {post.title}
                 </h3>
 
-                {/* Date badge — dark circle */}
-                <div className="shrink-0 flex flex-col items-center justify-center w-12 h-12 rounded-full bg-[#081437] border-2 border-[#4f8ef7]/40 text-white">
-                  <span className="text-base font-black leading-none">{post.day}</span>
-                  <span className="text-[9px] font-bold tracking-widest uppercase text-[#4f8ef7] leading-none mt-0.5">
-                    {post.month}
-                  </span>
+                {/* Date badge with white cutout corner */}
+                <div className="shrink-0 bg-white pt-2.5 pl-2.5 rounded-tl-3xl">
+                  <div className="flex flex-col items-center justify-center w-12 h-12 rounded-full bg-[#081437] text-white">
+                    <span className="text-base font-black leading-none text-[#4f8ef7]">{post.day}</span>
+                    <span className="text-[9px] font-bold tracking-widest uppercase text-white/80 leading-none mt-0.5">
+                      {post.month}
+                    </span>
+                  </div>
                 </div>
               </div>
 

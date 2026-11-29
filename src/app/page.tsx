@@ -6,6 +6,9 @@ import Portfolio from "./components/Portfolio";
 import Team from "./components/Team";
 import Showreel from "./components/Showreel";
 import Testimonials from "./components/Testimonials";
+import Blog from "./components/Blog";
+import Clients from "./components/Clients";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
@@ -19,7 +22,10 @@ export default function Home() {
         <Team />
         <Showreel />
         <Testimonials />
+        <Blog />
+        <Clients />
       </main>
+      <Footer />
     </>
   );
 }
