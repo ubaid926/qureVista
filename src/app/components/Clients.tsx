@@ -14,12 +14,13 @@ const doubled = [...clients, ...clients];
 
 export default function Clients() {
   return (
-    <div className="w-full border-t border-b border-slate-100 bg-white py-8 overflow-hidden">
-      <div className="flex whitespace-nowrap animate-marquee" style={{ animationDuration: "30s" }}>
+    <div className="overflow-hidden border-y border-slate-100 bg-white py-10 lg:py-12">
+      <div className="flex w-full animate-[clients-slide_16s_linear_infinite] [--logo-step:50%] sm:[--logo-step:33.333333%] lg:[--logo-step:20%] motion-reduce:animate-none">
         {doubled.map((client, i) => (
           <span
             key={i}
-            className={`${client.style} inline-block mx-10 text-xl text-slate-300 hover:text-[#4f8ef7] transition-colors duration-300 cursor-default select-none`}
+            aria-hidden={i >= clients.length ? true : undefined}
+            className={`${client.style} flex shrink-0 basis-[var(--logo-step)] items-center justify-center whitespace-nowrap text-xl text-slate-300 transition-colors duration-300 hover:text-[#4f8ef7]`}
           >
             {client.name}
           </span>

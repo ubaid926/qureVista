@@ -20,7 +20,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
     <section
       id="about"
       aria-labelledby={`${id}-title`}
-      className="bg-white py-12 text-black lg:py-16"
+      className="scroll-mt-20 bg-white pb-10 pt-20 text-black lg:pb-12 lg:pt-24"
     >
       <div className="mx-auto grid max-w-[1164px] items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,451px)] lg:gap-16">
         <div>

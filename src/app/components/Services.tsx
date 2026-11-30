@@ -188,13 +188,9 @@ if (event.type === "pointerup" && maxScroll > 2) {
     <section
       id="services"
       aria-labelledby={headingId}
-      className="relative bg-white pb-[calc(2rem+34px)] pt-[calc(2rem+34px)] text-black"
+      className="relative scroll-mt-20 bg-white py-10 text-black lg:py-12"
     >
       <div className="mx-auto max-w-[1164px] px-5 sm:px-6">
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-12 h-[34px] w-px bg-[#4f8ef7] sm:mb-16"
-        />
 
         <div className={`${antonio.className} mb-7 text-center`}>
           <p className="mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold uppercase">
@@ -328,10 +324,6 @@ if (event.type === "pointerup" && maxScroll > 2) {
           ))}
         </div>
 
-        <div
-          aria-hidden="true"
-          className="mx-auto mt-12 h-[34px] w-px bg-[#4f8ef7] sm:mt-16"
-        />
       </div>
     </section>
   );

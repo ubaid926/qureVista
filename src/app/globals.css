@@ -39,3 +39,33 @@ body {
   animation: marquee 22s linear infinite;
   will-change: transform;
 }
+
+@keyframes clients-slide {
+  0%, 9.375% {
+    transform: translateX(0);
+  }
+  12.5%, 21.875% {
+    transform: translateX(calc(-1 * var(--logo-step)));
+  }
+  25%, 34.375% {
+    transform: translateX(calc(-2 * var(--logo-step)));
+  }
+  37.5%, 46.875% {
+    transform: translateX(calc(-3 * var(--logo-step)));
+  }
+  50%, 59.375% {
+    transform: translateX(calc(-4 * var(--logo-step)));
+  }
+  62.5%, 71.875% {
+    transform: translateX(calc(-5 * var(--logo-step)));
+  }
+  75%, 84.375% {
+    transform: translateX(calc(-6 * var(--logo-step)));
+  }
+  87.5%, 96.875% {
+    transform: translateX(calc(-7 * var(--logo-step)));
+  }
+  100% {
+    transform: translateX(calc(-8 * var(--logo-step)));
+  }
+}

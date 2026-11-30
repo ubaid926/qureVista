@@ -1,151 +1,263 @@
 "use client";
 
-import { useState } from "react";
+import { Antonio } from "next/font/google";
+import { useEffect, useId, useRef } from "react";
+
+const antonio = Antonio({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
 
 const marqueeWords = [
-  "Graphic", "Design", "Creative", "Branding", "Packaging",
-  "Typography", "Motion", "Identity", "Print", "Digital",
-  "Graphic", "Design", "Creative", "Branding", "Packaging",
-  "Typography", "Motion", "Identity", "Print", "Digital",
+  "Graphic Design",
+  "Branding",
+  "Packaging",
+  "Typography",
+  "Motion",
+  "Identity",
+  "Print",
+  "Digital",
 ];
 
-export default function Showreel() {
-  const [videoOpen, setVideoOpen] = useState(false);
+type ShowreelProps = {
+  videoSrc?: string;
+};
+
+export default function Showreel({ videoSrc }: ShowreelProps) {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const id = useId();
+  const circlePathId = `${id}-circle`;
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const title = titleRef.current;
+    if (!hero || !title) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame: number | null = null;
+
+    function updateTitle() {
+      frame = null;
+      if (!hero || !title) return;
+
+      if (reducedMotion.matches) {
+        title.style.setProperty("--title-x", "0px");
+        return;
+      }
+
+
+  const scrollY = window.scrollY;
+const heroTop = hero.getBoundingClientRect().top + scrollY;
+const start = Math.max(0, heroTop - window.innerHeight * 0.6);
+const progress = Math.min(
+  1,
+  Math.max(0, (scrollY - start) / window.innerHeight),
+);
+
+const maxOffset = Math.min(hero.clientWidth * 0.08, 100);
+title.style.setProperty("--title-x", `${progress * maxOffset}px`);
+
+    }
+
+    function scheduleUpdate() {
+      if (frame === null) frame = window.requestAnimationFrame(updateTitle);
+    }
+
+    updateTitle();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    reducedMotion.addEventListener("change", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      reducedMotion.removeEventListener("change", scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function openVideo() {
+    dialogRef.current?.showModal();
+    videoRef.current?.play().catch(() => {
+      // Native controls remain available if the browser blocks playback.
+    });
+  }
 
   return (
-    <>
-      <section
-        id="showreel"
-        className="relative w-full min-h-[520px] lg:min-h-[600px] overflow-hidden flex flex-col"
+    <section id="showreel" aria-labelledby={`${id}-title`} className="scroll-mt-20">
+      <div
+        ref={heroRef}
+        className="relative isolate grid h-[390px] place-items-center overflow-hidden bg-black sm:h-[clamp(420px,38vw,600px)]"
       >
-        {/* ── Background: dark studio photo ── */}
         <div
+          aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center grayscale"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&q=80')",
           }}
-          aria-hidden="true"
         />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 
-        {/* Deep dark overlay */}
-        <div
-          className="absolute inset-0"
-          style={{ background: "rgba(5, 10, 25, 0.82)" }}
-          aria-hidden="true"
-        />
-
-        {/* ── Giant watermark text ── */}
-        <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 select-none pointer-events-none z-0"
-          aria-hidden="true"
+        <h2
+          ref={titleRef}
+          id={`${id}-title`}
+          className={`${antonio.className} pointer-events-none absolute left-0 -bottom-[0.17em] m-0 w-max select-none whitespace-nowrap text-left text-[clamp(6rem,16vw,16rem)] font-bold uppercase leading-none tracking-[-0.055em] text-white/55`}
+          style={{ transform: "translate3d(var(--title-x, 0px), 0, 0)" }}
         >
-          <span
-            className="block font-black uppercase text-white/[0.06] whitespace-nowrap"
-            style={{ fontSize: "clamp(5rem, 20vw, 14rem)", letterSpacing: "-0.04em" }}
-          >
-            SHOWREEL
-          </span>
-        </div>
+          Videos
+        </h2>
 
-        {/* ── Centred play button with circular text ── */}
-        <div className="relative z-10 flex flex-1 items-center justify-center py-20">
-          <button
-            onClick={() => setVideoOpen(true)}
-            aria-label="Play showreel video"
-            className="group relative flex items-center justify-center"
+        <button
+          type="button"
+          aria-label="Play showreel video"
+          aria-haspopup="dialog"
+          onClick={openVideo}
+          className="group relative z-10 grid size-40 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] sm:size-44"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 180 180"
+            className="showreel-ring pointer-events-none absolute inset-0 size-full"
           >
-            {/* Rotating circular SVG text */}
-            <svg
-              width="180"
-              height="180"
-              viewBox="0 0 180 180"
-              className="absolute animate-spin-slow"
-              style={{ animationDuration: "14s" }}
-              aria-hidden="true"
+            <defs>
+              <path
+                id={circlePathId}
+                d="M 90,90 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"
+              />
+            </defs>
+            <text
+              className={`${antonio.className} fill-white`}
+              fontSize="16"
+              fontWeight="700"
             >
-              <defs>
-                <path
-                  id="circlePath"
-                  d="M 90,90 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"
-                />
-              </defs>
-              <text
-                className="fill-white text-[11px] font-bold tracking-[0.28em] uppercase"
-                fontSize="11"
-                fontWeight="700"
-                letterSpacing="4"
-                fill="white"
+              <textPath
+                href={`#${circlePathId}`}
+                textLength="444"
+                lengthAdjust="spacing"
               >
-                <textPath href="#circlePath">
-                  ✦ GRAPHIC DESIGN ✦ QURE VISTA ✦ CREATIVE STUDIO ✦
-                </textPath>
-              </text>
+                {"CREATIVE AGENCY · QURE VISTA · "}
+              </textPath>
+            </text>
+          </svg>
+
+          <span className="grid size-[4.5rem] place-items-center rounded-full border border-[#4f8ef7] bg-black/25 text-[#4f8ef7] transition-colors group-hover:bg-[#4f8ef7] group-hover:text-[#081437] sm:size-20">
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="ml-1 size-8 fill-current">
+              <path d="M8 4.8c0-1.1 1.2-1.8 2.2-1.2l17 11.2a1.4 1.4 0 0 1 0 2.4L10.2 28.4c-1 .6-2.2-.1-2.2-1.2z" />
             </svg>
+          </span>
+        </button>
+      </div>
 
-            {/* Outer ring */}
-            <span className="absolute w-[130px] h-[130px] rounded-full border border-white/20 group-hover:border-[#4f8ef7]/60 transition-colors duration-300" />
+      <div className="overflow-hidden bg-black text-white">
+        <div className={`${antonio.className} showreel-ticker flex w-max`}>
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1 ? true : undefined}
+              className="flex min-w-[100vw] shrink-0 items-center justify-around whitespace-nowrap py-4 sm:py-5"
+            >
+              {marqueeWords.map((word) => (
+                <li
+                  key={word}
+                  className="flex shrink-0 items-center gap-6 pl-6 text-lg font-bold uppercase leading-none sm:gap-8 sm:pl-8 sm:text-xl"
+                >
+                  {word}
+                  <span aria-hidden="true" className="text-[#4f8ef7]">
+                    ✳
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
-            {/* Play circle */}
-            <span className="relative flex items-center justify-center w-[90px] h-[90px] rounded-full bg-[#4f8ef7] text-white shadow-2xl shadow-[#4f8ef7]/50 group-hover:bg-[#2d6fdf] group-hover:scale-110 transition-all duration-300">
-              {/* Pulse rings */}
-              <span className="absolute w-full h-full rounded-full bg-[#4f8ef7]/30 animate-ping" />
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="w-9 h-9 translate-x-0.5"
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
+      <dialog
+        ref={dialogRef}
+        aria-label="Qure Vista showreel"
+        onClose={() => videoRef.current?.pause()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-[#081437] p-0 text-white backdrop:bg-black/90"
+      >
+        <div className="relative grid aspect-video place-items-center">
+          {videoSrc ? (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              controls
+              playsInline
+              preload="none"
+              className="h-full w-full bg-black object-contain"
+            />
+          ) : (
+            <p className="text-sm uppercase tracking-widest text-white/70">
+              Showreel coming soon
+            </p>
+          )}
+
+          <button
+            type="button"
+            aria-label="Close showreel"
+            onClick={() => dialogRef.current?.close()}
+            className="absolute right-3 top-3 grid size-10 cursor-pointer place-items-center rounded-full bg-black/75 text-xl text-white hover:bg-[#4f8ef7]"
+          >
+            ×
           </button>
         </div>
+      </dialog>
 
-        {/* ── Scrolling marquee ticker ── */}
-        <div className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-white/5 backdrop-blur-sm py-4">
-          <div className="flex whitespace-nowrap animate-marquee">
-            {marqueeWords.map((word, i) => (
-              <span key={i} className="inline-flex items-center gap-4 mx-2">
-                <span className="text-white text-sm font-black uppercase tracking-widest">
-                  {word}
-                </span>
-                <span className="text-[#4f8ef7] text-lg">✳</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <style jsx>{`
+        .showreel-ring {
+          animation: showreel-spin 14s linear infinite;
+        }
 
-      {/* ── Video lightbox ── */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6"
-          onClick={() => setVideoOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-4xl aspect-video bg-[#081437] rounded-2xl flex items-center justify-center shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-center">
-              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-[#4f8ef7]/20 mx-auto mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4f8ef7" className="w-8 h-8 translate-x-0.5">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-              <p className="text-white/60 text-sm tracking-widest uppercase">
-                Showreel coming soon
-              </p>
-            </div>
-            <button
-              onClick={() => setVideoOpen(false)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+        .showreel-ticker {
+          animation: showreel-ticker-right 24s linear infinite;
+        }
+
+        @keyframes showreel-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes showreel-ticker-right {
+          from {
+            transform: translateX(-50%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .showreel-ring,
+          .showreel-ticker {
+            animation: none;
+          }
+
+          .showreel-ticker {
+            width: 100%;
+          }
+
+          .showreel-ticker ul {
+            width: 100%;
+            min-width: 0;
+            flex-wrap: wrap;
+            row-gap: 0.75rem;
+          }
+
+          .showreel-ticker ul[aria-hidden="true"] {
+            display: none;
+          }
+        }
+      `}</style>
+    </section>
   );
 }

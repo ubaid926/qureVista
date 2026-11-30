@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Antonio } from "next/font/google";
+import { useId, useState } from "react";
+
+const antonio = Antonio({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
 
 const posts = [
   {
@@ -57,90 +63,133 @@ const PER_PAGE = 3;
 
 export default function Blog() {
   const [page, setPage] = useState(0);
+  const id = useId();
+  const headingId = `${id}-heading`;
+  const cardsId = `${id}-cards`;
+  const cutoutId = `${id}-cutout`;
+
   const totalPages = Math.ceil(posts.length / PER_PAGE);
-  const visible = posts.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+  const visiblePosts = posts.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
 
   return (
-    <section id="blog" className="w-full bg-white py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section
+      id="blog"
+      aria-labelledby={headingId}
+      className="scroll-mt-20 overflow-hidden bg-white pb-16 pt-10 lg:pb-20 lg:pt-12"
+    >
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <defs>
+          <clipPath id={cutoutId} clipPathUnits="objectBoundingBox">
+            <path
+              d="M .055 0 H .945 Q 1 0 1 .046
+                 V .77 Q 1 .815 .945 .815
+                 H .895 Q .785 .815 .785 .917
+                 V .954 Q .785 1 .73 1
+                 H .055 Q 0 1 0 .954
+                 V .046 Q 0 0 .055 0 Z"
+            />
+          </clipPath>
+        </defs>
+      </svg>
 
-        {/* ── Heading ── */}
-        <div className="text-center mb-14">
-          <p className="flex items-center justify-center gap-2 mb-4">
-            <span className="block w-2 h-2 rounded-full bg-[#4f8ef7]" />
-            <span className="text-[#4f8ef7] text-xs font-semibold tracking-[0.3em] uppercase">
-              Our Blog
-            </span>
+
+      <div className="mx-auto max-w-7xl px-4 lg:px-6">
+        <header className={`${antonio.className} mb-6 text-center`}>
+          <p className="mb-2 flex items-center justify-center gap-1.5 text-xs font-bold uppercase">
+            <span aria-hidden="true" className="size-1 rounded-full bg-[#4f8ef7]" />
+            Our Blog
           </p>
-          <h2
-            className="font-black uppercase leading-tight tracking-tight"
-            style={{ fontSize: "clamp(2.25rem, 5vw, 3.75rem)" }}
-          >
-            <span className="text-[#081437]">Latest </span>
-            <span className="text-[#4f8ef7]">News</span>
-          </h2>
-        </div>
 
-        {/* ── Blog cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visible.map((post) => (
+          <h2
+            id={headingId}
+            className="text-[clamp(2.25rem,5.8vw,4.5rem)] font-bold uppercase leading-none text-[#081437]"
+          >
+            Latest <span className="text-[#4f8ef7]">News</span>
+          </h2>
+        </header>
+
+        <div
+          id={cardsId}
+          className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 min-[600px]:grid-cols-3 lg:gap-5"
+        >
+          {visiblePosts.map((post) => (
             <article
               key={post.id}
-              className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer"
+              className="group relative isolate aspect-[193/228] rounded-[clamp(10px,1.5vw,22px)]"
             >
-              {/* Background photo */}
               <div
-                className="absolute inset-0 bg-cover bg-center grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-                style={{ backgroundImage: `url('${post.image}')` }}
-              />
+                className="absolute inset-0 overflow-hidden bg-[#081437]"
+                style={{ clipPath: `url("#${cutoutId}")` }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-cover bg-center grayscale motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
+                  style={{ backgroundImage: `url("${post.image}")` }}
+                />
 
-              {/* Dark gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081437]/90 via-[#081437]/30 to-transparent" />
-
-              {/* Category pill top-left */}
-              <span className="absolute top-4 left-4 bg-[#4f8ef7]/90 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
-                {post.category}
-              </span>
-
-              {/* Bottom: title + notched date badge */}
-              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between pl-5 pr-0 pb-0 gap-3">
-                <h3 className="text-white font-black uppercase text-sm leading-snug tracking-wide pb-5 max-w-[72%]">
-                  {post.title}
-                </h3>
-
-                {/* Date badge with white cutout corner */}
-                <div className="shrink-0 bg-white pt-2.5 pl-2.5 rounded-tl-3xl">
-                  <div className="flex flex-col items-center justify-center w-12 h-12 rounded-full bg-[#081437] text-white">
-                    <span className="text-base font-black leading-none text-[#4f8ef7]">{post.day}</span>
-                    <span className="text-[9px] font-bold tracking-widest uppercase text-white/80 leading-none mt-0.5">
-                      {post.month}
-                    </span>
-                  </div>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent"
+                />
               </div>
 
-              {/* Hover: blue border glow */}
-              <div className="absolute inset-0 ring-2 ring-transparent group-hover:ring-[#4f8ef7]/40 rounded-2xl transition-all duration-300" />
+              <h3
+                className={`${antonio.className} absolute bottom-[7%] left-[5.5%] right-[24%] text-[clamp(0.875rem,2.15vw,1.65rem)] font-bold uppercase leading-[1.35] text-white`}
+              >
+                {post.title}
+              </h3>
+
+              <div className="absolute bottom-[2%] right-[2.5%] grid aspect-square w-[16%] place-items-center rounded-full bg-black text-[#4f8ef7] transition-colors duration-300 group-hover:bg-[#4f8ef7] group-hover:text-[#081437]">
+                <span
+                  className={`${antonio.className} absolute inset-0 flex flex-col items-center justify-center gap-0.5 leading-none transition-opacity duration-200 group-hover:opacity-0`}
+                >
+                  <span className="text-[clamp(0.75rem,1.8vw,1.5rem)] font-bold">
+                    {post.day}
+                  </span>
+                  <span className="text-[clamp(0.5rem,0.9vw,0.7rem)] font-semibold text-white">
+                    {post.month}
+                  </span>
+                </span>
+
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-[44%] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                >
+                  <path d="M6 18 18 6M8 6h10v10" />
+                </svg>
+              </div>
             </article>
           ))}
         </div>
 
-        {/* ── Pagination dots ── */}
-        <div className="flex items-center justify-center gap-3 mt-10">
-          {Array.from({ length: totalPages }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setPage(i)}
-              aria-label={`Page ${i + 1}`}
-              className={`transition-all duration-300 rounded-full border-2 ${
-                i === page
-                  ? "w-5 h-5 bg-[#4f8ef7] border-[#4f8ef7]"
-                  : "w-4 h-4 bg-transparent border-[#081437]/20 hover:border-[#4f8ef7]"
-              }`}
-            />
-          ))}
-        </div>
-
+        {totalPages > 1 && (
+          <div className="mt-3 flex justify-center">
+            {Array.from({ length: totalPages }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Blog page ${index + 1}`}
+                aria-controls={cardsId}
+                aria-current={index === page ? "page" : undefined}
+                onClick={() => setPage(index)}
+                className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`size-2 rounded-full border border-[#4f8ef7] ${
+                    index === page ? "bg-[#4f8ef7]" : "bg-transparent"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -9,6 +9,7 @@ import Testimonials from "./components/Testimonials";
 import Blog from "./components/Blog";
 import Clients from "./components/Clients";
 import Footer from "./components/Footer";
+import SectionDivider from "./components/SectionDivider";
 
 export default function Home() {
   return (
@@ -17,11 +18,15 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <SectionDivider />
         <Services />
+        <SectionDivider />
         <Portfolio />
+        <SectionDivider />
         <Team />
         <Showreel />
         <Testimonials />
+        <SectionDivider />
         <Blog />
         <Clients />
       </main>
