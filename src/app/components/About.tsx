@@ -20,22 +20,22 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
     <section
       id="about"
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 bg-white pb-10 pt-20 text-black lg:pb-12 lg:pt-24"
+      className="scroll-mt-24 bg-white pb-10 pt-14 text-black sm:pb-12 sm:pt-16 lg:pb-12 lg:pt-24"
     >
-      <div className="mx-auto grid max-w-[1164px] items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,451px)] lg:gap-16">
+      <div className="mx-auto grid max-w-[1164px] items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:gap-12 xl:gap-16">
         <div>
           <p
-  className={`${antonio.className} mb-4 flex items-center gap-2.5 text-base font-bold uppercase leading-none tracking-[0.04em] text-black`}
->
-  <span
-    aria-hidden="true"
-    className="size-1.5 shrink-0 rounded-full bg-[#4f8ef7]"
-  />
-  About Us
-</p>
+            className={`${antonio.className} mb-4 flex items-center gap-2.5 text-base font-bold uppercase leading-none tracking-[0.04em] text-black`}
+          >
+            <span
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-[#4f8ef7]"
+            />
+            About Us
+          </p>
           <h2
             id={`${id}-title`}
-            className={`${antonio.className} text-[clamp(2.5rem,5.6vw,4.5rem)] font-bold uppercase leading-[1.06] tracking-[-0.035em]`}
+          className={`${antonio.className} text-[clamp(2rem,7vw,4.5rem)] font-bold uppercase leading-[1.06] tracking-[-0.035em] lg:text-[clamp(3rem,5vw,4.5rem)]`}
           >
             <span className="block text-[#4f8ef7]">Crafting Brands</span>
             <span className="block">With Purpose</span>
@@ -49,7 +49,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
           </p>
 
           <div
-            className={`${antonio.className} mt-5 flex flex-wrap items-center gap-4`}
+          className={`${antonio.className} mt-6 flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:gap-4`}
           >
             <a
               href="#services"
@@ -62,7 +62,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
               href="tel:+12345678910"
               className="group inline-flex items-center gap-3 text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
             >
-              <span className="grid size-14 place-items-center rounded-full bg-neutral-100 transition-colors group-hover:bg-blue-100">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-neutral-100 transition-colors group-hover:bg-blue-100">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -81,7 +81,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
           </div>
         </div>
 
-        <div className="relative aspect-[451/376] w-full max-w-[451px]">
+        <div className="relative aspect-[451/376] w-full max-w-[451px] sm:justify-self-center lg:justify-self-end">
           <svg
             aria-hidden="true"
             width="0"
@@ -121,7 +121,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
             type="button"
             aria-haspopup="dialog"
             onClick={() => dialogRef.current?.showModal()}
-            className={`${antonio.className} group absolute inset-x-0 bottom-0 h-[21%] cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]`}
+          className={`${antonio.className} group absolute inset-x-0 bottom-0 h-[21%] min-h-11 cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]`}
           >
             <span className="absolute bottom-[11%] left-[2%] grid aspect-square w-[13.3%] place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-[#4f8ef7] group-hover:text-black">
               <svg
@@ -146,7 +146,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
       <dialog
         ref={dialogRef}
         aria-label="Qure Vista showreel"
-        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl bg-neutral-950 p-0 text-white backdrop:bg-black/80"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh_-_1rem)] w-[calc(100%_-_1rem)] max-w-3xl overflow-y-auto rounded-xl bg-neutral-950 p-0 text-white backdrop:bg-black/80 sm:w-[calc(100%_-_2rem)] sm:rounded-2xl"
         onClose={() => dialogRef.current?.querySelector("video")?.pause()}
       >
         <div className="flex justify-end p-2">
@@ -161,7 +161,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
         </div>
 
         {videoSrc ? (
-          <video src={videoSrc} controls playsInline className="w-full" />
+          <video src={videoSrc} controls playsInline className="block max-h-[calc(100dvh_-_5rem)] w-full bg-black object-contain" />
         ) : (
           <p className="grid aspect-video place-items-center px-6 text-neutral-300">
             Video coming soon

@@ -26,8 +26,8 @@ export default function Hero() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.52)_58%,rgba(0,0,0,.68))]"
       />
 
-      <div className="relative mx-auto flex min-h-[560px] max-w-[1166px] flex-col items-start justify-center gap-8 px-6 pb-14 pt-28 sm:px-8 lg:min-h-[636px] lg:flex-row lg:items-center lg:justify-start lg:gap-0 lg:pb-16 lg:pt-24">
-        <div className="min-w-0">
+      <div className="relative mx-auto grid min-h-[560px] w-full max-w-[1166px] content-center justify-items-start gap-8 px-4 pb-12 pt-24 sm:gap-10 sm:px-8 sm:pb-14 sm:pt-28 lg:min-h-[636px] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:pb-16 lg:pt-32">
+        <div className="w-full min-w-0">
           <p className="mb-5 flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.04em]">
             <span
               aria-hidden="true"
@@ -38,15 +38,15 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="text-[clamp(2.5rem,10.3vw,6.5rem)] font-bold uppercase leading-[0.99] tracking-[-0.045em] lg:text-[clamp(5rem,9.6vw,8rem)]"
+           className="text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.99] tracking-[-0.045em] lg:text-[clamp(4.5rem,7.5vw,7rem)]"
           >
-            <span className="block lg:whitespace-nowrap">Graphic Design</span>
+          <span className="block">Graphic Design</span>
             <span className="mt-2 block text-[#5787FF]">Agency</span>
           </h1>
 
           <a
             href="#portfolio"
-            className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full border border-[#5787FF] bg-black/35 px-9 text-base font-bold uppercase tracking-wide transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF]"
+          className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-[#5787FF] bg-black/35 px-6 text-center text-sm font-bold uppercase tracking-wide transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF] sm:mt-8 sm:min-h-14 sm:px-9 sm:text-base"
           >
             View Our Work
           </a>
@@ -54,7 +54,7 @@ export default function Hero() {
 
         <div
           id="brand"
-          className="relative grid size-36 shrink-0 place-items-center lg:absolute lg:right-[11%] lg:top-1/2 lg:size-44 lg:-translate-y-1/2"
+      className="relative grid size-32 shrink-0 place-items-center sm:size-36 lg:size-44"
         >
           <svg
             viewBox="0 0 180 180"

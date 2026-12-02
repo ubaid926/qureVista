@@ -1,51 +1,15 @@
 "use client";
 
 import { Antonio } from "next/font/google";
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { team } from "../team/members";
 
 const antonio = Antonio({
   subsets: ["latin"],
   weight: ["600", "700"],
 });
-
-const team = [
-  {
-    id: 1,
-    name: "A. RAZA",
-    role: "Creative Director",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    bio: "10+ years crafting visual identities for global brands. Leads all creative strategy and art direction at Qure Vista.",
-  },
-  {
-    id: 2,
-    name: "S. MALIK",
-    role: "Brand Designer",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",
-    bio: "Specialises in brand identity systems, logo design, and visual language that resonates across every touchpoint.",
-  },
-  {
-    id: 3,
-    name: "N. KHAN",
-    role: "Packaging Designer",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
-    bio: "Brings products to life on the shelf with award-winning packaging design and structural mockup expertise.",
-  },
-  {
-    id: 4,
-    name: "L. AHMED",
-    role: "Motion Designer",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
-    bio: "Animates brands into captivating stories — from logo reveals and social reels to full campaign motion suites.",
-  },
-  {
-    id: 5,
-    name: "M. HASSAN",
-    role: "Print Specialist",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80",
-    bio: "Expert in pre-press, editorial layout, and print-ready production files for everything from posters to catalogues.",
-  },
-];
 
 export default function Team() {
   const id = useId();
@@ -60,7 +24,6 @@ export default function Team() {
   const [activePage, setActivePage] = useState(0);
   const [dragging, setDragging] = useState(false);
 
-  const galleryId = `${id}-gallery`;
   const headingId = `${id}-heading`;
   const cutoutId = `${id}-cutout`;
 
@@ -164,18 +127,17 @@ export default function Team() {
             building brands that look great everywhere — from print to pixels.
           </p>
 
-          <a
-            href={`#${galleryId}`}
+          <Link
+            href="/team"
             className={`${antonio.className} inline-flex min-h-12 items-center gap-3 rounded-full bg-[#4f8ef7] px-8 text-sm font-bold uppercase text-[#081437] transition-colors hover:bg-[#3d7ee8]`}
           >
             All Team <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
 
         <div className="min-w-0">
           <div
             ref={galleryRef}
-            id={galleryId}
             role="region"
             aria-label="Team members"
             tabIndex={0}

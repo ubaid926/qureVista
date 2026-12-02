@@ -1,63 +1,14 @@
 "use client";
 
 import { Antonio } from "next/font/google";
+import Link from "next/link";
 import { useId, useState } from "react";
+import { posts } from "../blog/posts";
 
 const antonio = Antonio({
   subsets: ["latin"],
   weight: ["600", "700"],
 });
-
-const posts = [
-  {
-    id: 1,
-    title: "5 Brand Identity Trends Dominating 2025",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80",
-    day: "22",
-    month: "Apr",
-    category: "Branding",
-  },
-  {
-    id: 2,
-    title: "Corporate Identity Mockup Graphic Design",
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80",
-    day: "21",
-    month: "Apr",
-    category: "Design",
-  },
-  {
-    id: 3,
-    title: "How to Furnish and Decorate a Creative Agency",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    day: "20",
-    month: "Apr",
-    category: "Studio",
-  },
-  {
-    id: 4,
-    title: "The Art of Packaging: Why Less Is Always More",
-    image: "https://images.unsplash.com/photo-1612203985729-70726954388c?w=800&q=80",
-    day: "18",
-    month: "Apr",
-    category: "Packaging",
-  },
-  {
-    id: 5,
-    title: "Social Media Design: What Makes Thumbs Stop",
-    image: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80",
-    day: "15",
-    month: "Apr",
-    category: "Social",
-  },
-  {
-    id: 6,
-    title: "Motion Graphics: The Future of Brand Campaigns",
-    image: "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800&q=80",
-    day: "12",
-    month: "Apr",
-    category: "Motion",
-  },
-];
 
 const PER_PAGE = 3;
 
@@ -114,7 +65,7 @@ export default function Blog() {
         >
           {visiblePosts.map((post) => (
             <article
-              key={post.id}
+              key={post.slug}
               className="group relative isolate aspect-[193/228] rounded-[clamp(10px,1.5vw,22px)]"
             >
               <div
@@ -139,9 +90,9 @@ export default function Blog() {
                 {post.title}
               </h3>
 
-              <div className="absolute bottom-[2%] right-[2.5%] grid aspect-square w-[16%] place-items-center rounded-full bg-black text-[#4f8ef7] transition-colors duration-300 group-hover:bg-[#4f8ef7] group-hover:text-[#081437]">
+              <div aria-hidden="true" className="absolute bottom-[2%] right-[2.5%] grid aspect-square w-[16%] place-items-center rounded-full bg-black text-[#4f8ef7] transition-colors duration-300 group-hover:bg-[#4f8ef7] group-hover:text-[#081437] group-focus-within:bg-[#4f8ef7] group-focus-within:text-[#081437]">
                 <span
-                  className={`${antonio.className} absolute inset-0 flex flex-col items-center justify-center gap-0.5 leading-none transition-opacity duration-200 group-hover:opacity-0`}
+                  className={`${antonio.className} absolute inset-0 flex flex-col items-center justify-center gap-0.5 leading-none transition-opacity duration-200 group-hover:opacity-0 group-focus-within:opacity-0`}
                 >
                   <span className="text-[clamp(0.75rem,1.8vw,1.5rem)] font-bold">
                     {post.day}
@@ -159,11 +110,16 @@ export default function Blog() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="w-[44%] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  className="w-[44%] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
                 >
                   <path d="M6 18 18 6M8 6h10v10" />
                 </svg>
               </div>
+              <Link
+                href={`/blog/${post.slug}`}
+                aria-label={post.title}
+                className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
+              />
             </article>
           ))}
         </div>
