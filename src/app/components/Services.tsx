@@ -1,10 +1,7 @@
 "use client";
 
-"use client";
-
 import { Antonio } from "next/font/google";
-import { useId, useState } from "react";
-import { useRef } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { services } from "../services/catalog";
 const antonio = Antonio({
@@ -12,112 +9,238 @@ const antonio = Antonio({
   weight: ["600", "700"],
 });
 
-const CARDS_PER_PAGE = 3;
+const AUTOPLAY_DELAY = 4500;
+const AUTOPLAY_DURATION = 600;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const loopCards = services.length > 1 ? services.slice(0, 3) : [];
+const carouselCards = [...services, ...loopCards];
+const loopCardVisibility = ["", "hidden sm:block", "hidden lg:block"];
+
+function getActivePage(offsets: number[], scrollLeft: number) {
+  return offsets.reduce((closest, offset, index) => {
+    return Math.abs(offset - scrollLeft) < Math.abs(offsets[closest] - scrollLeft)
+      ? index
+      : closest;
+  }, 0);
+}
+
+function scrollToOffset(track: HTMLDivElement, left: number) {
+  track.scrollTo({
+    left,
+    behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? "instant" : "smooth",
+  });
+}
 
 export default function Services() {
   const [page, setPage] = useState(0);
+  const [pageCount, setPageCount] = useState(Math.ceil(services.length / 3));
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cancelAutoplaySlide = useRef<(() => void) | null>(null);
+  const pageOffsets = useRef([0]);
+  const loopEnd = useRef(0);
   const id = useId();
   const headingId = `${id}-heading`;
   const gridId = `${id}-grid`;
   const cutoutId = `${id}-card-cutout`;
 
-  const totalPages = Math.ceil(services.length / CARDS_PER_PAGE);
-  const start = page * CARDS_PER_PAGE;
-  const visible = services.slice(start, start + CARDS_PER_PAGE);
-const drag = useRef<{
-  pointerId: number;
-  startX: number;
-  startScroll: number;
-  moved: boolean;
-} | null>(null);
+  const drag = useRef<{
+    pointerId: number;
+    startX: number;
+    startScroll: number;
+    moved: boolean;
+  } | null>(null);
 
-const suppressClick = useRef(false);
+  const suppressClick = useRef(false);
 
-function startDrag(event: PointerEvent<HTMLDivElement>) {
-  if (!event.isPrimary) return;
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
 
-  suppressClick.current = false;
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+    const canHover = window.matchMedia("(hover: hover)");
+    let inView = false;
+    let frame: number | undefined;
 
-  // Touch scrolling is handled by the browser.
-if (event.pointerType === "mouse" && event.button !== 0) return;
+    const stopSlide = () => {
+      if (frame === undefined) return;
 
-  drag.current = {
-    pointerId: event.pointerId,
-    startX: event.clientX,
-    startScroll: event.currentTarget.scrollLeft,
-    moved: false,
-  };
-}
+      window.cancelAnimationFrame(frame);
+      frame = undefined;
+      delete track.dataset.animating;
+    };
+    cancelAutoplaySlide.current = stopSlide;
 
-function moveDrag(event: PointerEvent<HTMLDivElement>) {
-  const active = drag.current;
-  if (!active || active.pointerId !== event.pointerId) return;
+    const updatePages = () => {
+      const [first, second] = track.children;
+      let offsets = [0];
+      let end = 0;
+      if (first && second) {
+        const firstRect = first.getBoundingClientRect();
+        const step = second.getBoundingClientRect().left - firstRect.left;
+        if (step > 0) {
+          const cardsPerPage = Math.floor((track.clientWidth - firstRect.width + 1) / step) + 1;
+          const lastPageOffset = Math.max(0, Math.round((services.length - cardsPerPage) * step));
+          offsets = Array.from(
+            { length: Math.ceil(services.length / cardsPerPage) },
+            (_, index) => Math.min(Math.round(index * cardsPerPage * step), lastPageOffset),
+          );
+          if (offsets.length > 1) end = track.scrollWidth - track.clientWidth;
+        }
+      }
 
-  const track = event.currentTarget;
-  const distance = active.startX - event.clientX;
+      const previousOffsets = pageOffsets.current;
+      if (
+        end === loopEnd.current &&
+        offsets.length === previousOffsets.length &&
+        offsets.every((offset, index) => offset === previousOffsets[index])
+      ) return;
 
-  if (!active.moved) {
-    if (Math.abs(distance) < 6) return;
+      const current = Math.min(getActivePage(previousOffsets, track.scrollLeft), offsets.length - 1);
+      stopSlide();
+      pageOffsets.current = offsets;
+      loopEnd.current = end;
+      track.scrollTo({ left: offsets[current], behavior: "instant" });
+      setPageCount(offsets.length);
+      setPage(current);
+    };
 
-    active.moved = true;
-    suppressClick.current = true;
-    track.dataset.dragging = "true";
-    track.setPointerCapture(event.pointerId);
-  }
+    updatePages();
+    const resizeObserver = new ResizeObserver(updatePages);
+    resizeObserver.observe(track);
 
-  track.scrollLeft = active.startScroll + distance;
-}
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+    });
+    intersectionObserver.observe(track);
 
-function endDrag(event: PointerEvent<HTMLDivElement>) {
-  const active = drag.current;
-  if (!active || active.pointerId !== event.pointerId) return;
+    const timer = window.setInterval(() => {
+      if (
+        !inView || document.hidden || reducedMotion.matches || drag.current ||
+        track.matches(":focus-visible, :has(:focus-visible)") ||
+        (canHover.matches && track.matches(":hover"))
+      ) return;
 
-  drag.current = null;
-  if (!active.moved) return;
+      const offsets = pageOffsets.current;
+      if (offsets.length < 2 || frame !== undefined) return;
 
-  const track = event.currentTarget;
-  const maxScroll = track.scrollWidth - track.clientWidth;
-const swipeDistance = active.startX - event.clientX;
+      const start = track.scrollLeft;
+      const nextPage = getActivePage(offsets, start) + 1;
+      const wraps = nextPage === offsets.length;
+      const target = wraps ? loopEnd.current : offsets[nextPage];
+      let startedAt: number | undefined;
 
-if (event.type === "pointerup" && maxScroll > 2) {
-  const startedAtLast = active.startScroll >= maxScroll - 2;
-  const startedAtFirst = active.startScroll <= 2;
+      // Scroll snap would pull intermediate animation frames to a card boundary.
+      track.dataset.animating = "true";
+      const advance = (now: number) => {
+        if (reducedMotion.matches) {
+          stopSlide();
+          return;
+        }
 
-  if (startedAtLast && swipeDistance >= 24) {
-    delete track.dataset.dragging;
+        startedAt ??= now;
+        const progress = Math.min((now - startedAt) / AUTOPLAY_DURATION, 1);
+        track.scrollLeft = start + (target - start) * progress;
+
+        if (progress < 1) {
+          frame = window.requestAnimationFrame(advance);
+          return;
+        }
+
+        if (wraps) track.scrollLeft = 0;
+        frame = undefined;
+        delete track.dataset.animating;
+        setPage(wraps ? 0 : nextPage);
+      };
+      frame = window.requestAnimationFrame(advance);
+    }, AUTOPLAY_DELAY);
+
+    return () => {
+      stopSlide();
+      cancelAutoplaySlide.current = null;
+      window.clearInterval(timer);
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  function resetLoopPosition(track: HTMLDivElement) {
+    if (drag.current || loopEnd.current === 0 || track.scrollLeft < loopEnd.current - 1) return false;
+
+    // The trailing copies show the same cards as the first page.
     track.scrollTo({ left: 0, behavior: "instant" });
-    return;
+    return true;
   }
 
-  if (startedAtFirst && swipeDistance <= -24) {
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary) return;
+
+    suppressClick.current = false;
+
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    cancelAutoplaySlide.current?.();
+    drag.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScroll: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+
+    const track = event.currentTarget;
+    const distance = active.startX - event.clientX;
+
+    if (!active.moved) {
+      if (Math.abs(distance) < 6) return;
+
+      active.moved = true;
+      suppressClick.current = true;
+      track.dataset.dragging = "true";
+      track.setPointerCapture(event.pointerId);
+    }
+
+    track.scrollLeft = active.startScroll + distance;
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+
+    drag.current = null;
+    const track = event.currentTarget;
+    if (!active.moved) {
+      resetLoopPosition(track);
+      return;
+    }
+
+    const swipeDistance = active.startX - event.clientX;
+
+    const offsets = pageOffsets.current;
+    if (event.type === "pointerup" && offsets.length > 1 && active.startScroll <= 2 && swipeDistance <= -24) {
+      delete track.dataset.dragging;
+      track.scrollTo({ left: offsets[offsets.length - 1], behavior: "instant" });
+      return;
+    }
+    const [first, second] = track.children;
+    const cardStep = second
+      ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
+      : track.clientWidth;
+
+    const distance = track.scrollLeft - active.startScroll;
+    const startIndex = Math.round(active.startScroll / cardStep);
+    let nextIndex = Math.round(track.scrollLeft / cardStep);
+
+    if (Math.abs(distance) >= 24 && nextIndex === startIndex) {
+      nextIndex += Math.sign(distance);
+    }
+
     delete track.dataset.dragging;
-    track.scrollTo({ left: maxScroll, behavior: "instant" });
-    return;
+    if (!resetLoopPosition(track)) scrollToOffset(track, nextIndex * cardStep);
   }
-}
-  const [first, second] = Array.from(track.children);
-  const cardStep = second
-    ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
-    : track.clientWidth;
-
-  const distance = track.scrollLeft - active.startScroll;
-  const startIndex = Math.round(active.startScroll / cardStep);
-  let nextIndex = Math.round(track.scrollLeft / cardStep);
-
-  if (Math.abs(distance) >= 24 && nextIndex === startIndex) {
-    nextIndex += Math.sign(distance);
-  }
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  delete track.dataset.dragging;
-  track.scrollTo({
-    left: nextIndex * cardStep,
-    behavior: reduceMotion ? "auto" : "smooth",
-  });
-}
   return (
     <section
       id="services"
@@ -163,88 +286,102 @@ if (event.type === "pointerup" && maxScroll > 2) {
           </defs>
         </svg>
 
-    <div
-  role="region"
-  aria-label="Service cards"
-  tabIndex={0}
-  onPointerDown={startDrag}
-  onPointerMove={moveDrag}
-  onPointerUp={endDrag}
-  onPointerCancel={endDrag}
-  onLostPointerCapture={endDrag}
-  onPointerLeave={(event) => {
-    if (!drag.current?.moved) endDrag(event);
-  }}
-  onDragStart={(event) => event.preventDefault()}
-  onClickCapture={(event) => {
-    if (event.detail === 0 || !suppressClick.current) return;
+        <div
+          id={gridId}
+          ref={trackRef}
+          role="region"
+          aria-label="Service cards"
+          tabIndex={0}
+          onScroll={(event) => {
+            const track = event.currentTarget;
+            if (track.dataset.animating) return;
 
-    suppressClick.current = false;
-    event.preventDefault();
-    event.stopPropagation();
-  }}
-  className="flex touch-pan-y cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none data-[dragging=true]:snap-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] [&::-webkit-scrollbar]:hidden"
->
-  {services.map((service) => (
-    <article
-      key={service.title}
-      className="group relative isolate min-h-[205px] min-w-0 shrink-0 basis-full snap-start px-7 pb-[60px] pt-8 sm:basis-[calc((100%-1rem)/2)] lg:min-h-[225px] lg:basis-[calc((100%-2rem)/3)]"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[#f0f0f0]"
-        style={{ clipPath: `url("#${cutoutId}")` }}
-      />
+            setPage(resetLoopPosition(track) ? 0 : getActivePage(pageOffsets.current, track.scrollLeft));
+          }}
+          onWheel={() => cancelAutoplaySlide.current?.()}
+          onFocus={() => cancelAutoplaySlide.current?.()}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
+          onPointerLeave={(event) => {
+            if (!drag.current?.moved) endDrag(event);
+          }}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={(event) => {
+            if (event.detail === 0 || !suppressClick.current) return;
 
-      <h3
-        className={`${antonio.className} mb-3 text-xl font-bold uppercase leading-tight`}
-      >
-        {service.title}
-      </h3>
-
-      <p className="max-w-[30ch] text-sm leading-relaxed text-neutral-600">
-        {service.description}
-      </p>
-
-      <a
-        href="#contact"
-        aria-label={`Enquire about ${service.title}`}
-        className="absolute bottom-[2.5%] right-[2.5%] grid size-10 place-items-center rounded-full bg-[#f0f0f0] text-black transition-colors group-hover:bg-[#4f8ef7] group-focus-within:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] lg:size-12"
-      >
-        <span
-          aria-hidden="true"
-          className="col-start-1 row-start-1 transition-opacity group-hover:opacity-0 group-focus-within:opacity-0 [&>svg]:size-[19px]"
+            suppressClick.current = false;
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          className="flex touch-pan-y cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] data-[animating=true]:snap-none data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none data-[dragging=true]:snap-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] [&::-webkit-scrollbar]:hidden"
         >
-          {service.icon}
-        </span>
+          {carouselCards.map((service, index) => {
+            const copy = index >= services.length;
+            const visibility = copy ? loopCardVisibility[index - services.length] : "";
+            return (
+              <article
+                key={copy ? `loop-${service.title}` : service.title}
+                inert={copy}
+                aria-hidden={copy || undefined}
+                className={`group relative isolate min-h-[205px] min-w-0 shrink-0 basis-full snap-start px-7 pb-[60px] pt-8 sm:basis-[calc((100%-1rem)/2)] lg:min-h-[225px] lg:basis-[calc((100%-2rem)/3)] ${visibility}`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-[#f0f0f0]"
+                  style={{ clipPath: `url("#${cutoutId}")` }}
+                />
 
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="col-start-1 row-start-1 size-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
-        >
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
-      </a>
-    </article>
-  ))}
-</div>
+                <h3
+                  className={`${antonio.className} mb-3 text-xl font-bold uppercase leading-tight`}
+                >
+                  {service.title}
+                </h3>
+
+                <p className="max-w-[30ch] text-sm leading-relaxed text-neutral-600">
+                  {service.description}
+                </p>
+
+                <a
+                  href="#contact"
+                  aria-label={`Enquire about ${service.title}`}
+                  className="absolute bottom-[2.5%] right-[2.5%] grid size-10 place-items-center rounded-full bg-[#f0f0f0] text-black transition-colors group-hover:bg-[#4f8ef7] group-focus-within:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] lg:size-12"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-4"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </article>
+            );
+          })}
+        </div>
 
         <div
           role="group"
           aria-label="Services pages"
           className="mt-3 flex items-center justify-center"
         >
-          {Array.from({ length: totalPages }, (_, index) => (
+          {Array.from({ length: pageCount }, (_, index) => (
             <button
               key={index}
               type="button"
-              onClick={() => setPage(index)}
+              onClick={() => {
+                cancelAutoplaySlide.current?.();
+                const track = trackRef.current;
+                const offset = pageOffsets.current[index];
+                if (track && offset !== undefined) scrollToOffset(track, offset);
+              }}
               aria-controls={gridId}
               aria-label={`Services page ${index + 1}`}
               aria-pressed={index === page}

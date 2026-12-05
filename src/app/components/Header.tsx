@@ -31,18 +31,14 @@ export default function Header() {
     if (!isHome) return;
 
     const handleScroll = () => {
-      const hero = document.getElementById("home");
-      const threshold = hero ? Math.max(hero.offsetHeight - 80, 0) : 120;
-      setScrolled(window.scrollY >= threshold);
+      setScrolled(window.scrollY > 0);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
     };
   }, [isHome]);
 
@@ -72,33 +68,25 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
     <header
       onKeyDown={handleKeyDown}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${useLightBar
-          ? "border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md"
-          : "border-white/15 bg-[#07152d]/30 backdrop-blur-sm"
+          ? "border-slate-200/80 bg-white shadow-sm"
+          : "border-white/10 bg-transparent"
         }`}
     >
       <div
-        className={`mx-auto flex w-full max-w-[1168px] items-center justify-between gap-4 px-4 transition-[height] duration-300 sm:px-6 ${useLightBar ? "h-[72px] lg:h-[80px]" : "h-[72px] lg:h-[100px]"
-          }`}
+        className={`mx-auto flex h-[72px] w-full max-w-[1168px] items-center justify-between gap-4 px-4 sm:px-6 ${useLightBar ? "lg:h-20" : "lg:h-24"}`}
       >
         <Link
           href="/"
           aria-label="Qure Vista home"
           onClick={closeMenu}
-          className="flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] sm:gap-2.5"
+          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
         >
           <BrandMark
-            darkText={useLightBar}
-            className="size-9 shrink-0 transition-colors duration-300 sm:size-10"
+            loading="eager"
+            lightTagline={!useLightBar}
+            sizes="(min-width: 1024px) 100px, 84px"
+            className={`h-auto w-[84px] lg:w-[100px] ${useLightBar ? "" : "drop-shadow-[0_0_1.5px_white]"}`}
           />
-          <span
-            className={`${antonio.className} whitespace-nowrap text-xl font-bold uppercase tracking-tight transition-colors duration-300 sm:text-2xl ${useLightBar ? "text-[#081437]" : "text-white"
-              }`}
-          >
-            Qure{" "}
-            <span className={useLightBar ? "text-[#4f8ef7]" : "text-[#6495FF]"}>
-              Vista
-            </span>
-          </span>
         </Link>
 
         <button

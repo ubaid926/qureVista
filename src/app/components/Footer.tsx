@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import BrandMark from "./BrandMark";
 
@@ -179,14 +180,17 @@ export default function Footer() {
           <div className="grid gap-10 md:grid-cols-[5fr_3fr_4fr] md:gap-8">
             {/* Brand and social links */}
             <div>
-              <a href="#home" className="inline-flex items-center gap-2.5">
-                <BrandMark className="h-9 w-9 shrink-0" />
-                <span
-                  className={`${antonio.className} text-3xl font-bold uppercase leading-none`}
-                >
-                  Qure Vista
-                </span>
-              </a>
+              <Link
+                href="/"
+                aria-label="Qure Vista home"
+                className="inline-block max-w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
+              >
+                <BrandMark
+                  lightTagline
+                  className="h-auto w-60 max-w-full drop-shadow-[0_0_1.5px_white]"
+                  sizes="240px"
+                />
+              </Link>
 
               <p className="mt-4 max-w-[365px] text-base leading-7 text-white/65">
                 A graphic design studio crafting brand identities, packaging, and
