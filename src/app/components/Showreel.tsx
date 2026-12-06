@@ -1,12 +1,9 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
+import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
+import videosImage from "@/assets/videosImage.jpeg";
 
 const marqueeWords = [
   "Graphic Design",
@@ -92,13 +89,12 @@ title.style.setProperty("--title-x", `${progress * maxOffset}px`);
         ref={heroRef}
         className="relative isolate grid h-[390px] place-items-center overflow-hidden bg-black sm:h-[clamp(420px,38vw,600px)]"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center grayscale"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&q=80')",
-          }}
+        <Image
+          src={videosImage}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover grayscale"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 
@@ -139,7 +135,7 @@ title.style.setProperty("--title-x", `${progress * maxOffset}px`);
                 textLength="444"
                 lengthAdjust="spacing"
               >
-                {"CREATIVE AGENCY · QURE VISTA · "}
+                {"Designs That Define Your Brand · "}
               </textPath>
             </text>
           </svg>

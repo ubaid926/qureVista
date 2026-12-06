@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { projects } from "./projects";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 export const metadata: Metadata = {
   title: "Design Portfolio | Qure Vista",

@@ -1,15 +1,10 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
+import Image from "next/image";
 import { useId, useRef } from "react";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
-const studioImage =
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=85";
+import aboutusImage from "@/assets/aboutusImage.jpeg";
+import { phoneHref, phoneNumber } from "../contact/contactDetails";
 
 export default function About({ videoSrc }: { videoSrc?: string }) {
   const id = useId();
@@ -59,7 +54,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
             </a>
 
             <a
-              href="tel:+12345678910"
+              href={phoneHref}
               className="group inline-flex items-center gap-3 text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
             >
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-neutral-100 transition-colors group-hover:bg-blue-100">
@@ -76,7 +71,7 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
                   <path d="M5 3h4l2 5-2.5 1.5a13 13 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10.16 21 3 13.84 3 5a2 2 0 0 1 2-2Z" />
                 </svg>
               </span>
-              +1 234 567 8910
+              {phoneNumber}
             </a>
           </div>
         </div>
@@ -106,10 +101,12 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
             className="absolute inset-0 bg-neutral-900"
             style={{ clipPath: `url(#${clipId})` }}
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center grayscale"
-              style={{ backgroundImage: `url("${studioImage}")` }}
+            <Image
+              src={aboutusImage}
+              alt=""
+              fill
+              sizes="(max-width: 482px) calc(100vw - 32px), 451px"
+              className="object-cover grayscale"
             />
             <div
               aria-hidden="true"

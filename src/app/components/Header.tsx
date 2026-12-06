@@ -2,15 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import BrandMark from "./BrandMark";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 const navItems = [
   { id: "home", label: "Home", href: "/" },

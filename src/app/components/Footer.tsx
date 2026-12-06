@@ -1,16 +1,55 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { antonio } from "@/app/fonts";
+import footerBanner from "@/assets/footerBannerWide.png";
+import { phoneHref, phoneNumber } from "../contact/contactDetails";
 import BrandMark from "./BrandMark";
 
-import { Antonio } from "next/font/google";
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/qurevista",
+    icon: (
+      <path fill="currentColor" d="M14 22v-9h3l.5-3H14V8c0-1 .3-2 2-2h2V3.3c-.4-.1-1.5-.3-2.8-.3C12.4 3 11 4.7 11 7.8V10H8v3h3v9z" />
+    ),
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/qurevista/",
+    icon: (
+      <g fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/qurevista",
+    icon: (
+      <path fill="currentColor" d="M6.5 8.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM5 10h3v9H5zm5 0h3v1.2c.5-.8 1.4-1.4 2.8-1.4 2.4 0 3.2 1.5 3.2 3.8V19h-3v-4.8c0-1.2-.2-2-1.4-2-1.3 0-1.6 1-1.6 2V19h-3z" />
+    ),
+  },
+];
 
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
+function SocialLinks({ className }: { className: string }) {
+  return socialLinks.map(({ label, href, icon }) => (
+    <a
+      key={label}
+      href={href}
+      aria-label={label}
+      className={className}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
+        {icon}
+      </svg>
+    </a>
+  ));
+}
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -34,15 +73,14 @@ export default function Footer() {
       {/* Top CTA Banner */}
       <section
         aria-labelledby="footer-cta-title"
-        className="relative isolate grid min-h-[360px] place-items-center overflow-hidden bg-neutral-950 px-5 py-20 md:min-h-[400px] lg:py-24"
+        className="relative isolate grid min-h-[360px] place-items-center overflow-hidden bg-neutral-950 px-5 py-20 md:min-h-[max(400px,32vw)] lg:py-24"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center grayscale"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1800&q=80')",
-          }}
+        <Image
+          src={footerBanner}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[55%_center] grayscale"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 
@@ -66,72 +104,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-base sm:text-lg">
             <div className="flex items-center gap-4">
-              <a
-                href="#contact"
-                aria-label="Instagram"
-                className="transition-colors hover:text-[#4f8ef7]"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="h-4 w-4"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle
-                    cx="17.5"
-                    cy="6.5"
-                    r="1"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-              </a>
-
-              <a
-                href="#contact"
-                aria-label="X"
-                className="transition-colors hover:text-[#4f8ef7]"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-4 w-4"
-                >
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-
-              <a
-                href="#contact"
-                aria-label="Behance"
-                className="text-sm font-bold transition-colors hover:text-[#4f8ef7]"
-              >
-                Bē
-              </a>
-
-              <a
-                href="tel:+12345678910"
-                aria-label="Call Qure Vista"
-                className="transition-colors hover:text-[#4f8ef7]"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 5.37 5.37l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </a>
+              <SocialLinks className="transition-colors hover:text-[#4f8ef7]" />
             </div>
 
             <span
@@ -140,22 +113,10 @@ export default function Footer() {
             />
 
             <a
-              href="mailto:info@qurevista.com"
-              className="transition-colors hover:text-[#4f8ef7]"
-            >
-              info@qurevista.com
-            </a>
-
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-white/30 md:block"
-            />
-
-            <a
-              href="tel:+12345678910"
+              href={phoneHref}
               className="whitespace-nowrap transition-colors hover:text-[#4f8ef7]"
             >
-              +1 (234) 567-8910
+              {phoneNumber}
             </a>
 
             <span
@@ -163,12 +124,12 @@ export default function Footer() {
               className="hidden h-4 w-px bg-white/30 md:block"
             />
 
-            <a
-              href="mailto:info@qurevista.com"
+            <Link
+              href="/contact"
               className="inline-flex items-center gap-2 font-medium transition-colors hover:text-[#4f8ef7]"
             >
               Contact <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -198,64 +159,7 @@ export default function Footer() {
               </p>
 
               <div className="mt-4 flex items-center gap-2">
-                {[
-                  {
-                    label: "X",
-                    icon: (
-                      <path
-                        fill="currentColor"
-                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                      />
-                    ),
-                  },
-                  {
-                    label: "Instagram",
-                    icon: (
-                      <g fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="3" y="3" width="18" height="18" rx="5" />
-                        <circle cx="12" cy="12" r="4" />
-                        <circle
-                          cx="17.5"
-                          cy="6.5"
-                          r="1"
-                          fill="currentColor"
-                          stroke="none"
-                        />
-                      </g>
-                    ),
-                  },
-                  {
-                    label: "YouTube",
-                    icon: (
-                      <>
-                        <rect
-                          x="1"
-                          y="4"
-                          width="22"
-                          height="16"
-                          rx="5"
-                          fill="currentColor"
-                        />
-                        <path d="m10 8 6 4-6 4Z" fill="#171717" />
-                      </>
-                    ),
-                  },
-                ].map(({ label, icon }) => (
-                  <a
-                    key={label}
-                    href="#contact"
-                    aria-label={label}
-                    className="grid h-12 w-12 place-items-center rounded-full bg-[#171717] text-white transition-colors hover:text-[#4f8ef7]"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="h-4 w-4"
-                    >
-                      {icon}
-                    </svg>
-                  </a>
-                ))}
+                <SocialLinks className="grid h-12 w-12 place-items-center rounded-full bg-[#171717] text-white transition-colors hover:text-[#4f8ef7]" />
               </div>
             </div>
 
@@ -271,10 +175,10 @@ export default function Footer() {
                 {[
                   { label: "Contact Us", href: "#contact" },
                   { label: "Privacy Policy", href: "/privacy-policy" },
-                  {
-                    label: "Terms & Conditions",
-                    href: "/terms-and-conditions",
-                  },
+                  // {
+                  //   label: "Terms & Conditions",
+                  //   href: "/terms-and-conditions",
+                  // },
                 ].map(({ label, href }) => (
                   <li key={href}>
                     <a
@@ -337,35 +241,6 @@ export default function Footer() {
             © {year ?? ""} Qure Vista. All rights reserved.
           </div>
         </div>
-
-        <button
-          type="button"
-          aria-label="Back to top"
-          onClick={() => {
-            const reduceMotion = window.matchMedia(
-              "(prefers-reduced-motion: reduce)",
-            ).matches;
-
-            window.scrollTo({
-              top: 0,
-              behavior: reduceMotion ? "instant" : "smooth",
-            });
-          }}
-          className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full border border-[#4f8ef7] text-[#4f8ef7] transition-colors hover:bg-[#4f8ef7] hover:text-black sm:bottom-5 sm:right-8 sm:h-14 sm:w-14"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-5 w-5"
-          >
-            <path d="M12 20V4m-6 6 6-6 6 6" />
-          </svg>
-        </button>
       </div>
     </footer>
   );

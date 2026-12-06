@@ -20,7 +20,7 @@ export default function Home() {
         <About />
         <SectionDivider />
         <Services />
-        <SectionDivider />
+        <SectionDivider afterPagination />
         <Portfolio />
         <SectionDivider />
         <Team />

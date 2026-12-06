@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { services } from "./catalog";
 
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
 export const metadata: Metadata = {
   title: "Graphic Design Services | Qure Vista",
   description:
-    "Explore Qure Vista's graphic design services for brand identity, packaging, social media, marketing materials, typography, and motion graphics.",
+    "Explore Qure Vista's logo and brand identity, social media, website and UI/UX, advertising, packaging, print, motion, and game graphic design services.",
 };
 
 export default function ServicesPage() {

@@ -1,14 +1,9 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { services } from "../services/catalog";
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
 const AUTOPLAY_DELAY = 4500;
 const AUTOPLAY_DURATION = 600;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

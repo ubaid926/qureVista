@@ -1,13 +1,8 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import { useEffect, useId, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 const testimonials = [
   {

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { services } from "../services/catalog";
 import ProjectInquiry from "./ProjectInquiry";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
+import { phoneHref, phoneNumber } from "./contactDetails";
 
 const email = "info@qurevista.com";
 
@@ -41,18 +37,18 @@ export default function ContactPage() {
 
         <div className="bg-[#081437]">
           <div className="mx-auto grid max-w-[1164px] gap-8 px-4 py-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-12 lg:py-20">
-            <section aria-labelledby="email-title" className="min-w-0 text-white">
-              <h2 id="email-title" className={`${antonio.className} text-3xl font-bold uppercase sm:text-4xl`}>
-                Email the Studio
+            <section aria-labelledby="phone-title" className="min-w-0 text-white">
+              <h2 id="phone-title" className={`${antonio.className} text-3xl font-bold uppercase sm:text-4xl`}>
+                Call the Studio
               </h2>
               <a
-                href={`mailto:${email}`}
+                href={phoneHref}
                 className="mt-3 inline-flex min-h-11 max-w-full items-center rounded-sm text-base font-semibold text-[#a4c3ff] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8bb3ff] sm:text-lg"
               >
-                <span className="min-w-0 [overflow-wrap:anywhere]">{email}</span>
+                {phoneNumber}
               </a>
               <p className="mt-3 max-w-[40ch] leading-relaxed text-slate-200">
-                If you have a deadline, budget range, or reference links, include them in your message.
+                If you have a deadline, budget range, or reference links, include them in your inquiry.
               </p>
               <Link
                 href="/services"

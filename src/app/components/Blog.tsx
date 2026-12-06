@@ -1,14 +1,9 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { posts } from "../blog/posts";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 const PER_PAGE = 3;
 

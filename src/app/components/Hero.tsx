@@ -1,9 +1,6 @@
-import { Antonio } from "next/font/google";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
+import { antonio } from "@/app/fonts";
+import Image from "next/image";
+import heroImage from "@/assets/heroImage.jpeg";
 
 export default function Hero() {
   return (
@@ -12,18 +9,18 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className={`${antonio.className} relative isolate overflow-hidden bg-[#121212] text-white`}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-[position:60%_center] grayscale"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1800&q=85')",
-        }}
+      <Image
+        src={heroImage}
+        alt=""
+        fill
+        sizes="100vw"
+        preload
+        className="-z-20 object-cover object-[60%_center] grayscale"
       />
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.52)_58%,rgba(0,0,0,.68))]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_56%_74%_at_52%_50%,rgba(0,0,0,.64)_12%,rgba(0,0,0,.72)_55%,rgba(0,0,0,.86)_100%)]"
       />
 
       <div className="relative mx-auto grid min-h-[560px] w-full max-w-[1166px] content-center justify-items-start gap-8 px-4 pb-12 pt-24 sm:gap-10 sm:px-8 sm:pb-14 sm:pt-28 lg:min-h-[636px] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:pb-16 lg:pt-32">
@@ -78,7 +75,7 @@ export default function Hero() {
               lengthAdjust="spacing"
             >
               <textPath href="#qure-vista-hero-ring" startOffset="50%">
-                GRAPHIC DESIGN AGENCY · QURE VISTA ·
+                Designs That Define Your Brand ·
               </textPath>
             </text>
           </svg>

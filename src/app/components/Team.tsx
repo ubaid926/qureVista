@@ -1,15 +1,10 @@
 "use client";
 
-import { Antonio } from "next/font/google";
+import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { team } from "../team/members";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 export default function Team() {
   const id = useId();
@@ -181,6 +176,7 @@ export default function Team() {
                         <img
                           src={member.image}
                           alt=""
+                          loading="lazy"
                           draggable={false}
                           className="pointer-events-none h-full w-full object-cover object-center grayscale motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                         />

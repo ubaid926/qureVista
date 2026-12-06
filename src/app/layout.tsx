@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
+import ScrollToTop from "./components/ScrollToTop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,15 +8,17 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const deployUrl = process.env.DEPLOY_PRIME_URL || process.env.URL;
 
 export const metadata: Metadata = {
+  metadataBase: deployUrl ? new URL(deployUrl) : undefined,
   title: "Qure Vista — Graphic Design Studio",
   description:
     "We create brand identities, packaging, social media graphics, and marketing materials that give your business a consistent look across print and digital.",
+  openGraph: {
+    type: "website",
+    siteName: "Qure Vista",
+  },
 };
 
 export default function RootLayout({
@@ -24,8 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={geistSans.variable}>
+      <body className="antialiased">
+        {children}
+        <ScrollToTop />
+      </body>
     </html>
   );
 }

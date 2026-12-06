@@ -1,16 +1,12 @@
 "use client";
 
-import { Antonio } from "next/font/google";
-import { type CSSProperties, useId, useRef, useState } from "react";
+import { antonio } from "@/app/fonts";
+import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { projects } from "../portfolio/projects";
-
-const antonio = Antonio({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
 
 const offsets = [-2, -1, 0, 1, 2];
 const directions = [-1, 1] as const;
+const autoAdvanceDelay = 5000;
 
 type Direction = (typeof directions)[number];
 
@@ -21,10 +17,37 @@ function wrapIndex(index: number) {
 export default function Portfolio() {
   const [active, setActive] = useState(1);
   const [slide, setSlide] = useState<Direction | 0>(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cutoutId = `${id}-cutout`;
   const project = projects[active];
+  const canAutoAdvance = !isHovered && !hasFocus;
+
+  useEffect(() => {
+    if (!canAutoAdvance || slide !== 0) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timeout: number | undefined;
+
+    function scheduleAdvance() {
+      window.clearTimeout(timeout);
+      if (reducedMotion.matches) return;
+
+      timeout = window.setTimeout(() => {
+        setSlide((current) => current === 0 ? 1 : current);
+      }, autoAdvanceDelay);
+    }
+
+    scheduleAdvance();
+    reducedMotion.addEventListener("change", scheduleAdvance);
+
+    return () => {
+      window.clearTimeout(timeout);
+      reducedMotion.removeEventListener("change", scheduleAdvance);
+    };
+  }, [active, canAutoAdvance, slide]);
 
   function move(direction: Direction) {
     if (slide !== 0) return;
@@ -48,6 +71,12 @@ export default function Portfolio() {
     <section
       id="portfolio"
       aria-labelledby={`${id}-heading`}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setHasFocus(false);
+        }
+      }}
       className="scroll-mt-20 overflow-hidden bg-white py-8 text-black [container-type:inline-size] sm:py-10 lg:py-12"
     >
       <div className={`${antonio.className} mb-5 px-4 text-center sm:mb-7`}>
@@ -81,6 +110,12 @@ export default function Portfolio() {
       <div
         role="region"
         aria-label="Portfolio gallery"
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setIsHovered(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setIsHovered(false);
+        }}
         className="relative [--card-gap:1rem] [--card-width:calc(100cqw_-_2rem)] sm:[--card-gap:1.25rem] sm:[--card-width:82cqw] lg:[--card-width:min(74cqw,60rem)]"
         style={{ "--card-clip": `url("#${cutoutId}")` } as CSSProperties}
       >
@@ -109,17 +144,13 @@ export default function Portfolio() {
             return (
               <article
                 key={item.id}
-                aria-hidden={isCenter ? undefined : true}
+                inert={!isCenter}
                 className="group/card relative aspect-[4/3] w-[var(--card-width)] shrink-0 sm:aspect-[16/10] lg:aspect-video"
               >
-                <div
-                  className={`absolute inset-0 overflow-hidden rounded-xl lg:rounded-[2.4%/4.2%] ${
-                    isCenter ? "lg:[clip-path:var(--card-clip)]" : ""
-                  }`}
-                >
+                <div className="absolute inset-0 overflow-hidden rounded-xl lg:rounded-[2.4%/4.2%] lg:[clip-path:var(--card-clip)]">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-cover bg-center grayscale motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/card:scale-105 motion-safe:group-focus-within/card:scale-105"
+                    className="absolute inset-0 bg-cover bg-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/card:scale-105 motion-safe:group-focus-within/card:scale-105"
                     style={{ backgroundImage: `url("${item.image}")` }}
                   />
                   <div
@@ -128,46 +159,42 @@ export default function Portfolio() {
                   />
                 </div>
 
-                {isCenter && (
-                  <>
-                    <div className="absolute right-[4.5rem] bottom-3 left-3 flex flex-col items-start sm:right-[5rem] sm:bottom-[8%] sm:left-[5%] lg:right-[12%]">
-                      <span className="inline-flex items-center gap-1.5 rounded-t-lg bg-white/80 px-2.5 py-1.5 text-xs">
-                        <span
-                          aria-hidden="true"
-                          className="size-2 shrink-0 rounded-full border border-[#4f8ef7]"
-                        />
-                        {item.category}
-                      </span>
+                <div className="absolute right-[4.5rem] bottom-3 left-3 flex flex-col items-start sm:right-[5rem] sm:bottom-[8%] sm:left-[5%] lg:right-[12%]">
+                  <span className="inline-flex items-center gap-1.5 rounded-t-lg bg-white/80 px-2.5 py-1.5 text-xs">
+                    <span
+                      aria-hidden="true"
+                      className="size-2 shrink-0 rounded-full border border-[#4f8ef7]"
+                    />
+                    {item.category}
+                  </span>
 
-                      <h3
-                        className={`${antonio.className} rounded-b-lg rounded-tr-lg bg-[#4f8ef7] px-2.5 py-1.5 text-sm font-bold uppercase leading-tight [overflow-wrap:anywhere] sm:px-3 sm:py-2 sm:text-lg`}
-                      >
-                        {item.title}
-                      </h3>
-                    </div>
+                  <h3
+                    className={`${antonio.className} rounded-b-lg rounded-tr-lg bg-[#4f8ef7] px-2.5 py-1.5 text-sm font-bold uppercase leading-tight [overflow-wrap:anywhere] sm:px-3 sm:py-2 sm:text-lg`}
+                  >
+                    {item.title}
+                  </h3>
+                </div>
 
-                    <button
-                      type="button"
-                      aria-label={`Preview ${item.title}`}
-                      aria-haspopup="dialog"
-                      onClick={() => dialogRef.current?.showModal()}
-                      className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full bg-[#4f8ef7] text-black transition-colors group-hover/card:bg-black group-hover/card:text-white focus-visible:bg-black focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] sm:right-[3%] sm:bottom-[5%] sm:size-12 lg:right-[0.8%] lg:bottom-[1.5%] lg:size-auto lg:aspect-square lg:w-[7%]"
-                    >
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="w-[40%]"
-                      >
-                        <path d="M7 17 17 7M8 7h9v9" />
-                      </svg>
-                    </button>
-                  </>
-                )}
+                <button
+                  type="button"
+                  aria-label={`Preview ${item.title}`}
+                  aria-haspopup="dialog"
+                  onClick={() => dialogRef.current?.showModal()}
+                  className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full bg-[#4f8ef7] text-black transition-colors group-hover/card:bg-black group-hover/card:text-white focus-visible:bg-black focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] sm:right-[3%] sm:bottom-[5%] sm:size-12 lg:right-[0.8%] lg:bottom-[1.5%] lg:size-auto lg:aspect-square lg:w-[7%]"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-[40%]"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </button>
               </article>
             );
           })}
@@ -200,7 +227,7 @@ export default function Portfolio() {
           ))}
         </div>
 
-        <p className="sr-only" aria-live="polite">
+        <p className="sr-only" aria-live={canAutoAdvance ? "off" : "polite"}>
           {project.title}, project {active + 1} of {projects.length}
         </p>
       </div>
@@ -228,6 +255,7 @@ export default function Portfolio() {
         <img
           src={project.image}
           alt={project.title}
+          loading="lazy"
           className="max-h-[min(72dvh,calc(100dvh_-_5.5rem))] w-full object-contain"
         />
       </dialog>

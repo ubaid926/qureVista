@@ -21,6 +21,7 @@ export default function BrandMark({
       height={960}
       sizes={sizes}
       loading={loading}
+      fetchPriority={loading === "eager" ? "high" : undefined}
       className={className}
     />
   );

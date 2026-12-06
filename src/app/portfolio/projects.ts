@@ -1,3 +1,6 @@
+import portfolioImage from "@/assets/portfolioImage.jpeg";
+import portfolioImage2 from "@/assets/portfolioImage2.jpeg";
+
 export const projects = [
   {
     id: 1,
@@ -11,7 +14,7 @@ export const projects = [
     id: 2,
     category: "Packaging",
     title: "Product Design",
-    image: "https://images.unsplash.com/photo-1612203985729-70726954388c?w=900&q=80",
+    image: portfolioImage.src,
     description:
       "A packaging concept that uses clear label hierarchy and a flexible layout to make products easy to recognise across a range.",
   },
@@ -27,7 +30,7 @@ export const projects = [
     id: 4,
     category: "Social Media",
     title: "Campaign Graphics",
-    image: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80",
+    image: portfolioImage2.src,
     description:
       "A campaign concept with matching post, story, and ad layouts that keep the main message clear across formats.",
   },
