@@ -1,5 +1,43 @@
 import portfolioImage from "@/assets/portfolioImage.jpeg";
 import portfolioImage2 from "@/assets/portfolioImage2.jpeg";
+import foodPromotions from "@/assets/WhatsApp Image 2026-12-06 at 12.05.07 AM.jpeg";
+import foodAndDrinkPrint from "@/assets/WhatsApp Image 2026-12-06 at 6.54.01 PM.jpeg";
+import lindenHousePrint from "@/assets/WhatsApp Image 2026-12-06 at 6.54.09 PM.jpeg";
+import socialCampaigns from "@/assets/WhatsApp Image 2026-12-06 at 7.04.56 PM.jpeg";
+import promotionalPrint from "@/assets/WhatsApp Image 2026-12-06 at 7.06.30 PM.jpeg";
+
+export const featuredProjects = [
+  {
+    id: "food-promotions",
+    category: "Social Media Design",
+    title: "Restaurant Promotions",
+    image: foodPromotions.src,
+  },
+  {
+    id: "linden-house",
+    category: "Print Design",
+    title: "Linden House Print Collection",
+    image: lindenHousePrint.src,
+  },
+  {
+    id: "social-campaigns",
+    category: "Social Media Design",
+    title: "Social Media Campaigns",
+    image: socialCampaigns.src,
+  },
+  {
+    id: "food-and-drink-print",
+    category: "Print Design",
+    title: "Food & Drink Print Collection",
+    image: foodAndDrinkPrint.src,
+  },
+  {
+    id: "promotional-print",
+    category: "Print Design",
+    title: "Flyers, Posters & Brochures",
+    image: promotionalPrint.src,
+  },
+];
 
 export const projects = [
   {

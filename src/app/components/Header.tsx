@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { antonio } from "@/app/fonts";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { services } from "../services/catalog";
 import BrandMark from "./BrandMark";
 
 const navItems = [
@@ -48,12 +49,36 @@ export default function Header() {
 
 function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const servicesItemRef = useRef<HTMLLIElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  };
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (event.target instanceof Node && !servicesItemRef.current?.contains(event.target)) {
+        setServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, [servicesOpen]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape" && menuOpen) {
+    if (event.key !== "Escape") return;
+
+    if (servicesOpen) {
+      setServicesOpen(false);
+      servicesButtonRef.current?.focus();
+    } else if (menuOpen) {
       closeMenu();
       menuButtonRef.current?.focus();
     }
@@ -64,7 +89,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
       onKeyDown={handleKeyDown}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${useLightBar
           ? "border-slate-200/80 bg-white shadow-sm"
-          : "border-white/10 bg-transparent"
+          : "border-transparent bg-transparent"
         }`}
     >
       <div
@@ -74,13 +99,13 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
           href="/"
           aria-label="Qure Vista home"
           onClick={closeMenu}
-          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
+          className="grid aspect-[3/2] w-[84px] shrink-0 place-items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] lg:w-[100px]"
         >
           <BrandMark
             loading="eager"
-            lightTagline={!useLightBar}
-            sizes="(min-width: 1024px) 100px, 84px"
-            className={`h-auto w-[84px] lg:w-[100px] ${useLightBar ? "" : "drop-shadow-[0_0_1.5px_white]"}`}
+            onDarkBackground={!useLightBar}
+            sizes="(min-width: 1024px) 81px, 68px"
+            className="h-auto w-[81%]"
           />
         </Link>
 
@@ -90,7 +115,10 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => {
+            setMenuOpen((open) => !open);
+            setServicesOpen(false);
+          }}
           className={`grid size-11 shrink-0 place-items-center rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] lg:hidden ${useLightBar
               ? "border-slate-200 text-[#081437]"
               : "border-white/25 text-white"
@@ -126,23 +154,85 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
               const activeDesktopColor = useLightBar
                 ? "lg:text-[#4f8ef7]"
                 : "lg:text-[#5787FF]";
+              const navColor = isActive
+                ? `bg-blue-50 text-blue-700 lg:bg-transparent ${activeDesktopColor}`
+                : `text-[#081437] hover:bg-slate-50 lg:hover:bg-transparent ${desktopColor}`;
+              const navLink = (
+                <Link
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={closeMenu}
+                  className={`flex min-h-11 items-center whitespace-nowrap rounded-md px-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#4f8ef7] lg:px-0 ${navColor}`}
+                >
+                  {label}
+                </Link>
+              );
+
+              if (id !== "services") return <li key={id}>{navLink}</li>;
 
               return (
-                <li key={id}>
-                  <Link
-                    href={href}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={closeMenu}
-                    className={`flex min-h-11 items-center whitespace-nowrap rounded-md px-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#4f8ef7] lg:px-0 ${isActive
-                        ? `bg-blue-50 text-blue-700 lg:bg-transparent ${activeDesktopColor}`
-                        : `text-[#081437] hover:bg-slate-50 lg:hover:bg-transparent ${desktopColor}`
-                      }`}
+                <li
+                  key={id}
+                  ref={servicesItemRef}
+                  className="relative"
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+                  }}
+                >
+                  <div className="grid grid-cols-[1fr_auto] lg:flex lg:items-center">
+                    {navLink}
+                    <button
+                      ref={servicesButtonRef}
+                      type="button"
+                      aria-label="Services submenu"
+                      aria-expanded={servicesOpen}
+                      aria-controls="services-navigation"
+                      onClick={() => setServicesOpen((open) => !open)}
+                      className={`grid size-11 cursor-pointer place-items-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-[#4f8ef7] lg:w-7 ${navColor}`}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`size-4 ${servicesOpen ? "rotate-180" : ""}`}
+                      >
+                        <path d="m5 8 5 5 5-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul
+                    id="services-navigation"
+                    hidden={!servicesOpen}
+                    className="mb-2 rounded-lg border border-slate-200 bg-white p-1.5 text-sm normal-case tracking-normal text-[#081437] lg:absolute lg:top-full lg:left-0 lg:mb-0 lg:max-h-[calc(100dvh-6rem)] lg:w-64 lg:overflow-y-auto lg:shadow-lg"
                   >
-                    {label}
-                  </Link>
+                    {services.map((service) => (
+                      <li key={service.id}>
+                        <Link
+                          href={`/services#${service.id}`}
+                          onClick={closeMenu}
+                          className="flex min-h-11 items-center rounded-md px-3 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
+                        >
+                          {service.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
             })}
+            <li className="my-2 lg:my-0">
+              <Link
+                href="/contact"
+                onClick={closeMenu}
+                className="flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#4f8ef7] px-5 text-[#081437] transition-colors hover:bg-[#8bb3ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
+              >
+                Get a Free Quote
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

@@ -4,17 +4,7 @@ import { antonio } from "@/app/fonts";
 import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
 import videosImage from "@/assets/videosImage.jpeg";
-
-const marqueeWords = [
-  "Graphic Design",
-  "Branding",
-  "Packaging",
-  "Typography",
-  "Motion",
-  "Identity",
-  "Print",
-  "Digital",
-];
+import { services } from "../services/catalog";
 
 type ShowreelProps = {
   videoSrc?: string;
@@ -156,12 +146,12 @@ title.style.setProperty("--title-x", `${progress * maxOffset}px`);
               aria-hidden={copy === 1 ? true : undefined}
               className="flex min-w-[100vw] shrink-0 items-center justify-around whitespace-nowrap py-4 sm:py-5"
             >
-              {marqueeWords.map((word) => (
+              {services.map(({ id, title }) => (
                 <li
-                  key={word}
+                  key={id}
                   className="flex shrink-0 items-center gap-6 pl-6 text-lg font-bold uppercase leading-none sm:gap-8 sm:pl-8 sm:text-xl"
                 >
-                  {word}
+                  {title}
                   <span aria-hidden="true" className="text-[#4f8ef7]">
                     ✳
                   </span>

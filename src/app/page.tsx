@@ -18,15 +18,15 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <SectionDivider />
+        <SectionDivider compact />
         <Services />
-        <SectionDivider afterPagination />
+        <SectionDivider compact />
         <Portfolio />
-        <SectionDivider />
+        <SectionDivider compact />
         <Team />
         <Showreel />
         <Testimonials />
-        <SectionDivider />
+        <SectionDivider compact />
         <Blog />
         <Clients />
       </main>

@@ -41,6 +41,8 @@ function SocialLinks({ className }: { className: string }) {
     <a
       key={label}
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={label}
       className={className}
     >
@@ -147,8 +149,8 @@ export default function Footer() {
                 className="inline-block max-w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
               >
                 <BrandMark
-                  lightTagline
-                  className="h-auto w-60 max-w-full drop-shadow-[0_0_1.5px_white]"
+                  onDarkBackground
+                  className="h-auto w-60 max-w-full"
                   sizes="240px"
                 />
               </Link>

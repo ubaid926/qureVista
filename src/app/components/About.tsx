@@ -1,21 +1,17 @@
-"use client";
-
 import { antonio } from "@/app/fonts";
 import Image from "next/image";
-import { useId, useRef } from "react";
+import { useId } from "react";
 import aboutusImage from "@/assets/aboutusImage.jpeg";
 import { phoneHref, phoneNumber } from "../contact/contactDetails";
 
-export default function About({ videoSrc }: { videoSrc?: string }) {
+export default function About() {
   const id = useId();
-  const clipId = `${id}-photo-cutout`;
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
     <section
       id="about"
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 bg-white pb-10 pt-14 text-black sm:pb-12 sm:pt-16 lg:pb-12 lg:pt-24"
+      className="scroll-mt-24 bg-white pb-5 pt-14 text-black sm:pb-6 sm:pt-16 lg:pb-7 lg:pt-24"
     >
       <div className="mx-auto grid max-w-[1164px] items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:gap-12 xl:gap-16">
         <div>
@@ -76,95 +72,16 @@ export default function About({ videoSrc }: { videoSrc?: string }) {
           </div>
         </div>
 
-        <div className="relative aspect-[451/376] w-full max-w-[451px] sm:justify-self-center lg:justify-self-end">
-          <svg
-            aria-hidden="true"
-            width="0"
-            height="0"
-            className="pointer-events-none absolute"
-          >
-            <defs>
-              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-                <path d="
-                  M .048 0 H .952 Q 1 0 1 .058
-                  V .942 Q 1 1 .952 1
-                  H .234 Q .186 1 .186 .942
-                  V .902 Q .186 .777 .083 .777
-                  H .048 Q 0 .777 0 .719
-                  V .058 Q 0 0 .048 0 Z
-                " />
-              </clipPath>
-            </defs>
-          </svg>
-
-          <div
-            className="absolute inset-0 bg-neutral-900"
-            style={{ clipPath: `url(#${clipId})` }}
-          >
-            <Image
-              src={aboutusImage}
-              alt=""
-              fill
-              sizes="(max-width: 482px) calc(100vw - 32px), 451px"
-              className="object-cover grayscale"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/20"
-            />
-          </div>
-
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => dialogRef.current?.showModal()}
-          className={`${antonio.className} group absolute inset-x-0 bottom-0 h-[21%] min-h-11 cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]`}
-          >
-            <span className="absolute bottom-[11%] left-[2%] grid aspect-square w-[13.3%] place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-[#4f8ef7] group-hover:text-black">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="ml-0.5 w-[39%]"
-              >
-                <path d="M8 5v14l12-7L8 5Z" />
-              </svg>
-            </span>
-
-            <span className="absolute left-[23.3%] top-1/2 -translate-y-1/2 text-sm font-bold uppercase text-white transition-colors group-hover:text-[#8bb3ff] sm:text-lg">
-              Watch Video
-            </span>
-          </button>
+        <div className="relative aspect-[451/376] w-full max-w-[451px] overflow-hidden rounded-xl sm:justify-self-center lg:justify-self-end">
+          <Image
+            src={aboutusImage}
+            alt=""
+            fill
+            sizes="(max-width: 482px) calc(100vw - 32px), 451px"
+            className="object-cover"
+          />
         </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        aria-label="Qure Vista showreel"
-      className="fixed inset-0 m-auto max-h-[calc(100dvh_-_1rem)] w-[calc(100%_-_1rem)] max-w-3xl overflow-y-auto rounded-xl bg-neutral-950 p-0 text-white backdrop:bg-black/80 sm:w-[calc(100%_-_2rem)] sm:rounded-2xl"
-        onClose={() => dialogRef.current?.querySelector("video")?.pause()}
-      >
-        <div className="flex justify-end p-2">
-          <button
-            type="button"
-            aria-label="Close video"
-            onClick={() => dialogRef.current?.close()}
-            className="grid size-10 place-items-center rounded-full text-2xl hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
-          >
-            ×
-          </button>
-        </div>
-
-        {videoSrc ? (
-          <video src={videoSrc} controls playsInline className="block max-h-[calc(100dvh_-_5rem)] w-full bg-black object-contain" />
-        ) : (
-          <p className="grid aspect-video place-items-center px-6 text-neutral-300">
-            Video coming soon
-          </p>
-        )}
-      </dialog>
     </section>
   );
 }

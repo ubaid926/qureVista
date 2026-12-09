@@ -245,7 +245,7 @@ export default function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-20 overflow-hidden bg-white pb-10 pt-20 lg:pb-12 lg:pt-24"
+      className="scroll-mt-20 overflow-hidden bg-white pb-5 pt-20 sm:pb-6 lg:pb-7 lg:pt-24"
     >
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>

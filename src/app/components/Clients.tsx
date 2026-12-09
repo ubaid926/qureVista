@@ -14,7 +14,7 @@ const doubled = [...clients, ...clients];
 
 export default function Clients() {
   return (
-    <div className="overflow-hidden border-y border-slate-100 bg-white py-10 lg:py-12">
+    <div className="overflow-hidden border-y border-slate-100 bg-white pb-10 pt-5 sm:pt-6 lg:pb-12 lg:pt-7">
       <div className="flex w-full animate-[clients-slide_16s_linear_infinite] [--logo-step:50%] sm:[--logo-step:33.333333%] lg:[--logo-step:20%] motion-reduce:animate-none">
         {doubled.map((client, i) => (
           <span

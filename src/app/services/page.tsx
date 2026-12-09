@@ -8,7 +8,7 @@ import { services } from "./catalog";
 export const metadata: Metadata = {
   title: "Graphic Design Services | Qure Vista",
   description:
-    "Explore Qure Vista's logo and brand identity, social media, website and UI/UX, advertising, packaging, print, motion, and game graphic design services.",
+    "Explore Qure Vista's branding, business cards and stationery, print, packaging and label design, social media, and website and UI/UX design services.",
 };
 
 export default function ServicesPage() {
@@ -44,8 +44,8 @@ export default function ServicesPage() {
               What We Design
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3">
-              {services.map(({ title, description, icon }) => (
-                <li key={title} className="min-w-0 rounded-xl border border-white/20 bg-white/5 p-5 sm:p-6">
+              {services.map(({ id, title, description, icon }) => (
+                <li id={id} key={id} className="min-w-0 scroll-mt-24 rounded-xl border border-white/20 bg-white/5 p-5 sm:p-6">
                   <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-[#4f8ef7]/15 text-[#a4c3ff]">
                     {icon}
                   </span>

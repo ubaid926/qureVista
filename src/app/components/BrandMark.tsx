@@ -4,18 +4,18 @@ interface BrandMarkProps {
   className: string;
   sizes: string;
   loading?: "eager" | "lazy";
-  lightTagline?: boolean;
+  onDarkBackground?: boolean;
 }
 
 export default function BrandMark({
   className,
   sizes,
   loading,
-  lightTagline = false,
+  onDarkBackground = false,
 }: BrandMarkProps) {
   return (
     <Image
-      src={lightTagline ? "/qurevista-logo-white-tagline.png" : "/qurevista-logo.png"}
+      src="/qurevista-logo.png"
       alt=""
       width={1320}
       height={960}
@@ -23,6 +23,7 @@ export default function BrandMark({
       loading={loading}
       fetchPriority={loading === "eager" ? "high" : undefined}
       className={className}
+      style={onDarkBackground ? { filter: "brightness(0) invert(1)" } : undefined}
     />
   );
 }

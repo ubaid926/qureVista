@@ -21,7 +21,7 @@ export default function Blog() {
     <section
       id="blog"
       aria-labelledby={headingId}
-      className="scroll-mt-20 overflow-hidden bg-white pb-16 pt-10 lg:pb-20 lg:pt-12"
+      className="scroll-mt-20 overflow-hidden bg-white py-5 sm:py-6 lg:py-7"
     >
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>

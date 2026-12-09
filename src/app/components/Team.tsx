@@ -84,7 +84,7 @@ export default function Team() {
     <section
       id="team"
       aria-labelledby={headingId}
-      className="scroll-mt-20 overflow-hidden bg-white pb-20 pt-10 lg:pb-24 lg:pt-12"
+      className="scroll-mt-20 overflow-hidden bg-white pb-20 pt-5 sm:pt-6 lg:pb-24 lg:pt-7"
     >
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>
@@ -208,9 +208,20 @@ export default function Team() {
                             current === member.id ? null : member.id,
                           )
                         }
-                        className="absolute bottom-[2.5%] right-[3%] grid aspect-square w-[23%] cursor-pointer place-items-center rounded-full bg-slate-100 font-serif text-xl text-[#081437] transition-colors hover:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
+                        className="absolute bottom-[2.5%] right-[3%] grid aspect-square w-[23%] cursor-pointer place-items-center rounded-full bg-slate-100 text-[#081437] transition-colors hover:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
                       >
-                        {isOpen ? "×" : "i"}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="size-5"
+                        >
+                          <path d={isOpen ? "m6 6 12 12M18 6 6 18" : "M7 17 17 7M8 7h9v9"} />
+                        </svg>
                       </button>
                     </div>
                   </article>

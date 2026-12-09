@@ -2,7 +2,7 @@
 
 import { antonio } from "@/app/fonts";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
-import { projects } from "../portfolio/projects";
+import { featuredProjects as projects } from "../portfolio/projects";
 
 const offsets = [-2, -1, 0, 1, 2];
 const directions = [-1, 1] as const;
@@ -77,7 +77,7 @@ export default function Portfolio() {
           setHasFocus(false);
         }
       }}
-      className="scroll-mt-20 overflow-hidden bg-white py-8 text-black [container-type:inline-size] sm:py-10 lg:py-12"
+      className="scroll-mt-20 overflow-hidden bg-white py-5 text-black [container-type:inline-size] sm:py-6 lg:py-7"
     >
       <div className={`${antonio.className} mb-5 px-4 text-center sm:mb-7`}>
         <p className="mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold uppercase">
