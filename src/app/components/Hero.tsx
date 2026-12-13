@@ -11,7 +11,7 @@ export default function Hero() {
     >
       <Image
         src={heroImage}
-        alt=""
+        alt="Designers working on laptops at a graphic design agency"
         fill
         sizes="100vw"
         preload
@@ -28,22 +28,26 @@ export default function Hero() {
           <p className="mb-5 flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.04em]">
             <span
               aria-hidden="true"
-              className="size-1.5 rounded-full bg-[#5787FF]"
+              className="size-1.5 shrink-0 rounded-full bg-[#5787FF]"
             />
-            Discover Qure Vista
+            Creative Branding and Design Studio
           </p>
 
           <h1
             id="hero-title"
-           className="text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.99] tracking-[-0.045em] lg:text-[clamp(4.5rem,7.5vw,7rem)]"
+            className="text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.99] tracking-[-0.045em] lg:text-[clamp(4.5rem,7.5vw,7rem)]"
           >
-          <span className="block">Graphic Design</span>
+            <span className="block">Graphic Design</span>{" "}
             <span className="mt-2 block text-[#5787FF]">Agency</span>
           </h1>
 
+          <p className="mt-4 max-w-[520px] font-[family-name:var(--font-geist-sans),Arial,Helvetica,sans-serif] text-base font-normal leading-[1.6] text-white lg:text-lg">
+            Logos, branding and social media designs for UK businesses that want to stand out and be remembered.
+          </p>
+
           <a
-            href="#portfolio"
-          className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-[#5787FF] bg-black/35 px-6 text-center text-sm font-bold uppercase tracking-wide transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF] sm:mt-8 sm:min-h-14 sm:px-9 sm:text-base"
+            href="/portfolio/"
+            className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-[#5787FF] bg-black/35 px-6 text-center text-sm font-bold uppercase tracking-wide transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF] sm:mt-8 sm:min-h-14 sm:px-9 sm:text-base"
           >
             View Our Work
           </a>
@@ -51,7 +55,7 @@ export default function Hero() {
 
         <div
           id="brand"
-      className="relative grid size-32 shrink-0 place-items-center sm:size-36 lg:size-44"
+          className="relative grid size-32 shrink-0 place-items-center sm:size-36 lg:size-44"
         >
           <svg
             viewBox="0 0 180 180"
@@ -75,14 +79,14 @@ export default function Hero() {
               lengthAdjust="spacing"
             >
               <textPath href="#qure-vista-hero-ring" startOffset="50%">
-                Designs That Define Your Brand ·
+                Designs That Define Your Brand
               </textPath>
             </text>
           </svg>
 
           <a
             href="#showreel"
-            aria-label="View the Qure Vista showreel"
+            aria-label="Play Qure Vista brand design video"
             className="group relative z-10 grid size-[74px] place-items-center rounded-full border border-[#5787FF] bg-black/35 text-[#5787FF] transition-colors hover:bg-[#5787FF] hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5787FF] lg:size-[92px]"
           >
             <svg

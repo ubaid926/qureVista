@@ -1,6 +1,7 @@
 "use client";
 
 import { antonio } from "@/app/fonts";
+import Link from "next/link";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { services } from "../services/catalog";
@@ -244,8 +245,8 @@ export default function Services() {
     >
       <div className="mx-auto max-w-[1164px] px-5 sm:px-6">
 
-        <div className={`${antonio.className} mb-7 text-center`}>
-          <p className="mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold uppercase">
+        <div className="mb-7 text-center">
+          <p className={`${antonio.className} mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold uppercase`}>
             <span
               aria-hidden="true"
               className="size-1 rounded-full bg-[#4f8ef7]"
@@ -255,10 +256,13 @@ export default function Services() {
 
           <h2
             id={headingId}
-            className="text-[clamp(2.5rem,5.6vw,4.5rem)] font-bold uppercase leading-none tracking-[-0.035em]"
+            className={`${antonio.className} text-[clamp(2.5rem,5.6vw,4.5rem)] font-bold uppercase leading-none tracking-[-0.035em]`}
           >
-            Our <span className="text-[#4f8ef7]">Services</span>
+            Our Graphic Design <span className="text-[#4f8ef7]">Services</span>
           </h2>
+          <p className="mx-auto mt-3 max-w-[650px] text-base leading-normal text-neutral-600">
+            Creative design solutions for UK businesses, from logos and branding to packaging, social media and websites.
+          </p>
         </div>
 
         <svg
@@ -316,9 +320,11 @@ export default function Services() {
           {carouselCards.map((service, index) => {
             const copy = index >= services.length;
             const visibility = copy ? loopCardVisibility[index - services.length] : "";
+            const Title = copy ? "p" : "h3";
+            const { homepage } = service;
             return (
               <article
-                key={copy ? `loop-${service.title}` : service.title}
+                key={copy ? `loop-${service.id}` : service.id}
                 inert={copy}
                 aria-hidden={copy || undefined}
                 className={`group relative isolate min-h-[205px] min-w-0 shrink-0 basis-full snap-start px-7 pb-[60px] pt-8 sm:basis-[calc((100%-1rem)/2)] lg:min-h-[225px] lg:basis-[calc((100%-2rem)/3)] ${visibility}`}
@@ -329,19 +335,20 @@ export default function Services() {
                   style={{ clipPath: `url("#${cutoutId}")` }}
                 />
 
-                <h3
+                <Title
                   className={`${antonio.className} mb-3 text-xl font-bold uppercase leading-tight`}
                 >
-                  {service.title}
-                </h3>
+                  {homepage.title ?? service.title}
+                </Title>
 
-                <p className="max-w-[30ch] text-sm leading-relaxed text-neutral-600">
-                  {service.description}
+                <p className="max-w-[30ch] text-sm leading-[1.45] text-neutral-600">
+                  {homepage.description}
                 </p>
 
-                <a
-                  href="#contact"
-                  aria-label={`Enquire about ${service.title}`}
+                <Link
+                  href={`/services/${service.id}/`}
+                  prefetch={false}
+                  aria-label={homepage.arrowLabel}
                   className="absolute bottom-[2.5%] right-[2.5%] grid size-10 place-items-center rounded-full bg-[#f0f0f0] text-black transition-colors group-hover:bg-[#4f8ef7] group-focus-within:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] lg:size-12"
                 >
                   <svg
@@ -356,7 +363,7 @@ export default function Services() {
                   >
                     <path d="M7 17 17 7M8 7h9v9" />
                   </svg>
-                </a>
+                </Link>
               </article>
             );
           })}

@@ -102,6 +102,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
           className="grid aspect-[3/2] w-[84px] shrink-0 place-items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7] lg:w-[100px]"
         >
           <BrandMark
+            alt="Qure Vista graphic design agency logo"
             loading="eager"
             onDarkBackground={!useLightBar}
             sizes="(min-width: 1024px) 81px, 68px"
@@ -225,13 +226,13 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
               );
             })}
             <li className="my-2 lg:my-0">
-              <Link
-                href="/contact"
+              <a
+                href="/contact/"
                 onClick={closeMenu}
                 className="flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#4f8ef7] px-5 text-[#081437] transition-colors hover:bg-[#8bb3ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
               >
                 Get a Free Quote
-              </Link>
+              </a>
             </li>
           </ul>
         </nav>

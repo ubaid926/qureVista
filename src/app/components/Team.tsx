@@ -1,6 +1,7 @@
 "use client";
 
 import { antonio } from "@/app/fonts";
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { PointerEvent } from "react";
@@ -101,32 +102,31 @@ export default function Team() {
         </defs>
       </svg>
 
-      <div className="grid gap-10 pl-6 sm:pl-12 lg:grid-cols-[minmax(18rem,22rem)_minmax(0,1fr)] lg:gap-12 lg:pl-[max(3rem,calc((100vw_-_1130px)/2))]">
+      <div className="grid gap-10 pl-6 sm:pl-12 lg:grid-cols-[minmax(18rem,22rem)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pl-[max(3rem,calc((100vw_-_1130px)/2))]">
         <div className="pr-6 lg:pr-0">
           <p
             className={`${antonio.className} mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#081437]`}
           >
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4f8ef7]" />
-            Seniors
+            Meet the Experts
           </p>
 
           <h2
             id={headingId}
-            className={`${antonio.className} mb-5 text-[clamp(3rem,5vw,4.5rem)] font-bold uppercase leading-none text-[#081437]`}
+            className={`${antonio.className} mb-5 text-balance text-[clamp(2.125rem,5.5vw,3.5rem)] font-bold uppercase leading-none text-black lg:text-[clamp(2.5rem,3.5vw,3.125rem)]`}
           >
-            Our <span className="text-[#4f8ef7]">Team</span>
+            Meet Our Creative{" "}<span className="block text-[#4f8ef7]">Design Team</span>
           </h2>
 
-          <p className="mb-6 max-w-[22rem] text-sm leading-[1.9] text-slate-500 sm:text-base">
-            A crew of passionate designers and visual storytellers dedicated to
-            building brands that look great everywhere — from print to pixels.
+          <p className="mb-6 max-w-[22rem] text-base leading-normal text-slate-500">
+            Our team of passionate graphic designers and visual storytellers builds brands that look great everywhere, from print to pixels. Every project is handled by experienced specialists who care about your results.
           </p>
 
           <Link
-            href="/team"
+            href="/team/"
             className={`${antonio.className} inline-flex min-h-12 items-center gap-3 rounded-full bg-[#4f8ef7] px-8 text-sm font-bold uppercase text-[#081437] transition-colors hover:bg-[#3d7ee8]`}
           >
-            All Team <span aria-hidden="true">↗</span>
+            Meet the Full Team <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -150,59 +150,55 @@ export default function Team() {
               {team.map((member) => {
                 const isOpen = activeInfo === member.id;
                 const bioId = `${id}-bio-${member.id}`;
+                const { name, bio, profileLabel, photo } = member.homepage;
 
                 return (
                   <article
                     key={member.id}
                     className="grid shrink-0 grid-cols-[2rem_clamp(210px,65vw,265px)] gap-1"
                   >
-                    <h3
-                      className="mb-2 flex rotate-180 items-center gap-2 self-end justify-self-center whitespace-nowrap text-sm [writing-mode:vertical-rl]"
-                    >
-                      <span className={`${antonio.className} font-bold text-[#081437]`}>
-                        {member.name}
-                      </span>
+                    <div className="mb-2 flex rotate-180 items-center gap-2 self-end justify-self-center whitespace-nowrap text-sm [writing-mode:vertical-rl]">
+                      <h3 className={`${antonio.className} font-bold uppercase text-[#081437]`}>
+                        {name}
+                      </h3>
                       <span aria-hidden="true" className="size-1 rounded-full bg-[#4f8ef7]" />
-                      <span className="font-normal text-slate-500">
+                      <p className="font-normal text-slate-500">
                         {member.role}
-                      </span>
-                    </h3>
+                      </p>
+                    </div>
 
                     <div className="group relative aspect-[265/303]">
                       <div
                         className="absolute inset-0 overflow-hidden bg-slate-200"
                         style={{ clipPath: `url("#${cutoutId}")` }}
                       >
-                        <img
-                          src={member.image}
-                          alt=""
-                          loading="lazy"
+                        <Image
+                          src={photo.src ?? member.image}
+                          alt={photo.src ? photo.alt : ""}
+                          fill
+                          sizes="(max-width: 323px) 210px, (max-width: 407px) 65vw, 265px"
                           draggable={false}
                           className="pointer-events-none h-full w-full object-cover object-center grayscale motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                         />
 
                         <div
                           id={bioId}
-                          hidden={!isOpen}
-                          className="absolute inset-0 bg-[#081437]/90 px-5 pb-[28%] pt-8 text-white"
+                          className={`pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/55 to-transparent pt-7 pb-[18px] group-hover:opacity-100 group-focus-within:opacity-100 max-sm:opacity-100 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-within:translate-y-0 motion-safe:max-sm:translate-y-0 [@media(hover:none)]:opacity-100 motion-safe:[@media(hover:none)]:translate-y-0 ${
+                            isOpen ? "opacity-100" : "opacity-0 motion-safe:translate-y-2"
+                          }`}
                         >
-                          <p className={`${antonio.className} mb-2 text-lg font-bold`}>
-                            {member.name}
-                          </p>
-                          <p className="mb-3 text-sm font-semibold text-[#91baff]">
-                            {member.role}
-                          </p>
-                          <p className="text-sm leading-relaxed text-white/90">
-                            {member.bio}
+                          <p className="w-[68%] pr-1 pl-[18px] text-sm leading-[1.4] text-white [text-shadow:0_1px_3px_#000]">
+                            {bio}
                           </p>
                         </div>
                       </div>
 
                       <button
                         type="button"
-                        aria-label={`${isOpen ? "Close" : "Show"} bio for ${member.name}`}
+                        aria-label={profileLabel}
                         aria-expanded={isOpen}
                         aria-controls={bioId}
+                        aria-describedby={bioId}
                         onClick={() =>
                           setActiveInfo((current) =>
                             current === member.id ? null : member.id,

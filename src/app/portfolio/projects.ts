@@ -1,41 +1,62 @@
+import type { StaticImageData } from "next/image";
 import portfolioImage from "@/assets/portfolioImage.jpeg";
 import portfolioImage2 from "@/assets/portfolioImage2.jpeg";
-import foodPromotions from "@/assets/WhatsApp Image 2026-12-06 at 12.05.07 AM.jpeg";
-import foodAndDrinkPrint from "@/assets/WhatsApp Image 2026-12-06 at 4.36.40 PM.jpeg";
-import lindenHousePrint from "@/assets/WhatsApp Image 2026-12-06 at 6.54.09 PM.jpeg";
-import socialCampaigns from "@/assets/WhatsApp Image 2026-12-06 at 7.04.56 PM.jpeg";
-import promotionalPrint from "@/assets/WhatsApp Image 2026-12-06 at 7.06.30 PM.jpeg";
+import foodPromotions from "@/assets/restaurant-social-media-design.webp";
+import lindenHousePrint from "@/assets/restaurant-menu-print-design.webp";
+import socialCampaigns from "@/assets/social-media-campaign-design.webp";
+import promotionalPrint from "@/assets/flyers-posters-brochures-design.webp";
 
-export const featuredProjects = [
+type FeaturedProject = {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  image: StaticImageData;
+  alt: string;
+  caseStudy: { url: string; available: boolean };
+  isConcept?: boolean;
+};
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    id: "promotional-print",
+    category: "Print Design",
+    title: "Flyers, Posters & Brochures",
+    description:
+      "Business flyers, event posters and healthcare brochures designed for clear messaging and print-ready quality.",
+    image: promotionalPrint,
+    alt: "Flyers, event poster and brochure designs created by Qure Vista graphic design agency",
+    caseStudy: { url: "/portfolio/flyers-posters-brochures/", available: false },
+  },
   {
     id: "food-promotions",
     category: "Social Media Design",
     title: "Restaurant Promotions",
-    image: foodPromotions.src,
+    description:
+      "Mouth-watering social media posts for pizza, burgers, desserts and noodles that drive orders and engagement.",
+    image: foodPromotions,
+    alt: "Restaurant social media post designs for pizza, burger and dessert promotions",
+    caseStudy: { url: "/portfolio/restaurant-promotions/", available: false },
   },
   {
     id: "linden-house",
     category: "Print Design",
     title: "Linden House Print Collection",
-    image: lindenHousePrint.src,
+    description:
+      "A complete print set for a restaurant and bar: menus, seasonal lunch flyers and event posters in one consistent style.",
+    image: lindenHousePrint,
+    alt: "Linden House restaurant menu, flyer and poster print design collection",
+    caseStudy: { url: "/portfolio/linden-house-print/", available: false },
   },
   {
     id: "social-campaigns",
     category: "Social Media Design",
     title: "Social Media Campaigns",
-    image: socialCampaigns.src,
-  },
-  {
-    id: "food-and-drink-print",
-    category: "Print Design",
-    title: "Food & Drink Print Collection",
-    image: foodAndDrinkPrint.src,
-  },
-  {
-    id: "promotional-print",
-    category: "Print Design",
-    title: "Flyers, Posters & Brochures",
-    image: promotionalPrint.src,
+    description:
+      "Consistent multi-brand campaign designs for food, skincare, coffee and salon businesses.",
+    image: socialCampaigns,
+    alt: "Social media campaign designs for food, skincare, coffee and salon brands",
+    caseStudy: { url: "/portfolio/social-media-campaigns/", available: false },
   },
 ];
 

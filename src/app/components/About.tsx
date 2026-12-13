@@ -1,7 +1,7 @@
 import { antonio } from "@/app/fonts";
 import Image from "next/image";
 import { useId } from "react";
-import aboutusImage from "@/assets/aboutusImage.jpeg";
+import clientMeetingImage from "@/assets/graphic-design-agency-client-meeting.webp";
 import { phoneHref, phoneNumber } from "../contact/contactDetails";
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
       <div className="mx-auto grid max-w-[1164px] items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:gap-12 xl:gap-16">
         <div>
           <p
-            className={`${antonio.className} mb-4 flex items-center gap-2.5 text-base font-bold uppercase leading-none tracking-[0.04em] text-black`}
+            className={`${antonio.className} mb-2 flex items-center gap-2.5 text-base font-bold uppercase leading-none tracking-[0.04em] text-black`}
           >
             <span
               aria-hidden="true"
@@ -32,18 +32,25 @@ export default function About() {
             <span className="block">With Purpose</span>
           </h2>
 
-          <p className="mt-5 max-w-[520px] text-base leading-[1.85] text-neutral-600">
-            We are a graphic design studio obsessed with turning ideas into
-            iconic visuals. From brand identities and packaging to social
-            graphics and print, every pixel we place is built to make your
-            business unmistakable — online and in the real world.
-          </p>
+          <div className="mt-4 max-w-[520px] space-y-2 text-base leading-[1.4] text-neutral-600">
+            <p>
+              Qure Vista is a graphic design agency obsessed with turning ideas into
+              iconic visuals. From logo design and brand identity to packaging, social
+              media graphics and print, every detail we create is built to make your
+              business unmistakable, online and in the real world.
+            </p>
+            <p>
+              Our creative team works closely with startups and growing businesses
+              across the UK and beyond. We combine strategy, creativity and clean
+              design to deliver branding that attracts customers and builds trust.
+            </p>
+          </div>
 
           <div
-          className={`${antonio.className} mt-6 flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:gap-4`}
+          className={`${antonio.className} mt-4 flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:gap-4`}
           >
             <a
-              href="#services"
+              href="/services/"
               className="inline-flex min-h-14 min-w-[151px] items-center justify-center rounded-full bg-[#4f8ef7] px-7 font-bold uppercase text-black transition-colors hover:bg-[#6da2fa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
             >
               Our Services
@@ -72,10 +79,10 @@ export default function About() {
           </div>
         </div>
 
-        <div className="relative aspect-[451/376] w-full max-w-[451px] overflow-hidden rounded-xl sm:justify-self-center lg:justify-self-end">
+        <div className="relative aspect-[451/420] w-full max-w-[451px] overflow-hidden rounded-xl sm:justify-self-center lg:justify-self-end">
           <Image
-            src={aboutusImage}
-            alt=""
+            src={clientMeetingImage}
+            alt="Qure Vista designer shaking hands with a client after a branding project"
             fill
             sizes="(max-width: 482px) calc(100vw - 32px), 451px"
             className="object-cover"

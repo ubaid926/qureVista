@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 interface BrandMarkProps {
+  alt?: string;
   className: string;
   sizes: string;
   loading?: "eager" | "lazy";
@@ -8,6 +9,7 @@ interface BrandMarkProps {
 }
 
 export default function BrandMark({
+  alt = "",
   className,
   sizes,
   loading,
@@ -16,7 +18,7 @@ export default function BrandMark({
   return (
     <Image
       src="/qurevista-logo.png"
-      alt=""
+      alt={alt}
       width={1320}
       height={960}
       sizes={sizes}
