@@ -4,7 +4,7 @@ import { antonio } from "@/app/fonts";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { services } from "../services/catalog";
-const AUTOPLAY_DELAY = 3800;
+const AUTOPLAY_PAUSE = 2560;
 const AUTOPLAY_DURATION = 600;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const loopCards = services.length > 1 ? services.slice(0, 3) : [];
@@ -147,7 +147,7 @@ export default function Services() {
         setPage(wraps ? 0 : nextPage);
       };
       frame = window.requestAnimationFrame(advance);
-    }, AUTOPLAY_DELAY);
+    }, AUTOPLAY_PAUSE + AUTOPLAY_DURATION);
 
     return () => {
       stopSlide();
@@ -240,7 +240,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby={headingId}
-      className="relative scroll-mt-20 bg-white py-5 text-black sm:py-6 lg:py-7"
+      className="relative scroll-mt-20 bg-white pb-3.5 pt-5 text-black sm:pb-4 sm:pt-6 lg:pb-[19px] lg:pt-7"
     >
       <div className="mx-auto max-w-[1164px] px-5 sm:px-6">
 

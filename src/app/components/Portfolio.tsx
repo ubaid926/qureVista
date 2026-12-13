@@ -6,7 +6,7 @@ import { featuredProjects as projects } from "../portfolio/projects";
 
 const offsets = [-2, -1, 0, 1, 2];
 const directions = [-1, 1] as const;
-const autoAdvanceDelay = 5000;
+const autoAdvanceDelay = 2500;
 
 type Direction = (typeof directions)[number];
 
@@ -77,7 +77,7 @@ export default function Portfolio() {
           setHasFocus(false);
         }
       }}
-      className="scroll-mt-20 overflow-hidden bg-white py-5 text-black [container-type:inline-size] sm:py-6 lg:py-7"
+      className="scroll-mt-20 overflow-hidden bg-white pb-5 pt-[15px] text-black [container-type:inline-size] sm:pb-6 sm:pt-[17px] lg:pb-7 lg:pt-5"
     >
       <div className={`${antonio.className} mb-5 px-4 text-center sm:mb-7`}>
         <p className="mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold uppercase">
@@ -207,7 +207,7 @@ export default function Portfolio() {
               type="button"
               aria-label={direction === -1 ? "Previous project" : "Next project"}
               onClick={() => move(direction)}
-              className={`grid size-11 place-items-center rounded-full bg-[#4f8ef7] text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] sm:size-12 lg:pointer-events-auto lg:absolute lg:top-1/2 lg:size-14 lg:-translate-y-1/2 lg:focus-visible:outline-white ${
+              className={`grid size-11 place-items-center rounded-full bg-[#4f8ef7] text-black transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7] sm:size-12 lg:pointer-events-auto lg:absolute lg:top-1/2 lg:size-14 lg:-translate-y-1/2 lg:focus-visible:outline-white ${
                 direction === -1 ? "lg:left-[2.3%]" : "lg:right-[2.3%]"
               }`}
             >

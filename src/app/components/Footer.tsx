@@ -82,7 +82,7 @@ export default function Footer() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[55%_center] grayscale"
+          className="object-cover object-[55%_center]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 
@@ -138,7 +138,7 @@ export default function Footer() {
 
       {/* ── Main Footer ── */}
       {/* Main Footer */}
-      <div className="relative bg-black text-white">
+      <div className="relative bg-black pt-6 text-white md:pt-8">
         <div className="mx-auto max-w-[1164px] px-6 pt-16 md:pt-24">
           <div className="grid gap-10 md:grid-cols-[5fr_3fr_4fr] md:gap-8">
             {/* Brand and social links */}

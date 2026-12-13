@@ -20,13 +20,13 @@ export default function Home() {
         <About />
         <SectionDivider compact />
         <Services />
-        <SectionDivider compact />
+        <SectionDivider paddingClassName="pb-0.5 sm:pb-1 sm:pt-[3px] lg:pb-1.5 lg:pt-[5px]" />
         <Portfolio />
         <SectionDivider compact />
         <Team />
         <Showreel />
         <Testimonials />
-        <SectionDivider compact />
+        <SectionDivider paddingClassName="py-0.5 sm:py-[3px] lg:py-1" />
         <Blog />
         <Clients />
       </main>

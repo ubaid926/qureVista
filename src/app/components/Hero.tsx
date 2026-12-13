@@ -15,7 +15,7 @@ export default function Hero() {
         fill
         sizes="100vw"
         preload
-        className="-z-20 object-cover object-[60%_center] grayscale"
+        className="-z-20 object-cover object-[60%_center]"
       />
 
       <div

@@ -84,7 +84,7 @@ title.style.setProperty("--title-x", `${progress * maxOffset}px`);
           alt=""
           fill
           sizes="100vw"
-          className="object-cover grayscale"
+          className="object-cover"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 

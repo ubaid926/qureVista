@@ -1,7 +1,7 @@
 import portfolioImage from "@/assets/portfolioImage.jpeg";
 import portfolioImage2 from "@/assets/portfolioImage2.jpeg";
 import foodPromotions from "@/assets/WhatsApp Image 2026-12-06 at 12.05.07 AM.jpeg";
-import foodAndDrinkPrint from "@/assets/WhatsApp Image 2026-12-06 at 6.54.01 PM.jpeg";
+import foodAndDrinkPrint from "@/assets/WhatsApp Image 2026-12-06 at 4.36.40 PM.jpeg";
 import lindenHousePrint from "@/assets/WhatsApp Image 2026-12-06 at 6.54.09 PM.jpeg";
 import socialCampaigns from "@/assets/WhatsApp Image 2026-12-06 at 7.04.56 PM.jpeg";
 import promotionalPrint from "@/assets/WhatsApp Image 2026-12-06 at 7.06.30 PM.jpeg";

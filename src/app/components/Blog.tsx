@@ -21,7 +21,7 @@ export default function Blog() {
     <section
       id="blog"
       aria-labelledby={headingId}
-      className="scroll-mt-20 overflow-hidden bg-white py-5 sm:py-6 lg:py-7"
+      className="scroll-mt-20 overflow-hidden bg-white pb-5 pt-[13px] sm:pb-6 sm:pt-[17px] lg:pb-7 lg:pt-[21px]"
     >
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         <defs>
@@ -86,17 +86,6 @@ export default function Blog() {
               </h3>
 
               <div aria-hidden="true" className="absolute bottom-[2%] right-[2.5%] grid aspect-square w-[16%] place-items-center rounded-full bg-black text-[#4f8ef7] transition-colors duration-300 group-hover:bg-[#4f8ef7] group-hover:text-[#081437] group-focus-within:bg-[#4f8ef7] group-focus-within:text-[#081437]">
-                <span
-                  className={`${antonio.className} absolute inset-0 flex flex-col items-center justify-center gap-0.5 leading-none transition-opacity duration-200 group-hover:opacity-0 group-focus-within:opacity-0`}
-                >
-                  <span className="text-[clamp(0.75rem,1.8vw,1.5rem)] font-bold">
-                    {post.day}
-                  </span>
-                  <span className="text-[clamp(0.5rem,0.9vw,0.7rem)] font-semibold text-white">
-                    {post.month}
-                  </span>
-                </span>
-
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -105,7 +94,7 @@ export default function Blog() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="w-[44%] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                  className="w-[44%]"
                 >
                   <path d="M6 18 18 6M8 6h10v10" />
                 </svg>
