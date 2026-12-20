@@ -1,42 +1,22 @@
-import type { Metadata } from "next";
+import { staticSeo } from "../seo";
 import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
+import InnerPageHero from "../components/InnerPageHero";
 import { services } from "./catalog";
 
-export const metadata: Metadata = {
-  title: "Graphic Design Services | Qure Vista",
-  description:
-    "Explore Qure Vista's branding, business cards and stationery, print, packaging and label design, social media, and website and UI/UX design services.",
-};
+export const metadata = staticSeo("/services");
 
 export default function ServicesPage() {
   return (
     <>
       <Header />
-      <main className="bg-white pt-[72px] text-[#081437] lg:pt-20">
-        <section
-          aria-labelledby="services-title"
-          className="mx-auto max-w-[1164px] px-4 py-10 sm:px-8 sm:py-14 lg:py-20"
-        >
-          <p className={`${antonio.className} mb-4 flex items-center gap-2.5 text-sm font-bold uppercase tracking-wide`}>
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4f8ef7]" />
-            Qure Vista
-          </p>
-          <div className="grid items-end gap-5 lg:grid-cols-2 lg:gap-12">
-            <h1
-              id="services-title"
-              className={`${antonio.className} text-balance text-[clamp(2.25rem,7vw,5rem)] font-bold uppercase leading-[1.05] tracking-tight [overflow-wrap:anywhere]`}
-            >
-              Graphic Design <span className="text-[#326bc6]">Services</span>
-            </h1>
-            <p className="max-w-[55ch] text-base leading-relaxed text-neutral-600 sm:text-lg">
-              From a new brand identity to a product launch, we design the visuals you need
-              to show up consistently on the shelf, in print, and on screen.
-            </p>
-          </div>
-        </section>
+      <main className="bg-white text-[#081437]">
+        <InnerPageHero title="Services" />
+        <p className="mx-auto max-w-3xl px-6 py-9 text-center text-base leading-relaxed text-neutral-600 sm:py-12 sm:text-lg">
+          From a new brand identity to a product launch, we design the visuals you need
+          to show up consistently on the shelf, in print, and on screen.
+        </p>
 
         <section aria-labelledby="design-services" className="bg-[#081437] text-white">
           <div className="mx-auto max-w-[1164px] px-4 py-10 sm:px-8 sm:py-14 lg:py-20">
@@ -74,7 +54,6 @@ export default function ServicesPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

@@ -1,6 +1,10 @@
+import Analytics from "./components/Analytics";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import ContactBanner from "./components/ContactBanner";
+import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import { siteUrl, live } from "./seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -8,17 +12,9 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const deployUrl = process.env.DEPLOY_PRIME_URL || process.env.URL;
-
 export const metadata: Metadata = {
-  metadataBase: deployUrl ? new URL(deployUrl) : undefined,
-  title: "Qure Vista — Graphic Design Studio",
-  description:
-    "We create brand identities, packaging, social media graphics, and marketing materials that give your business a consistent look across print and digital.",
-  openGraph: {
-    type: "website",
-    siteName: "Qure Vista",
-  },
+  metadataBase: siteUrl ? new URL(siteUrl) : null,
+  robots: { index: live, follow: live },
 };
 
 export default function RootLayout({
@@ -27,10 +23,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={geistSans.variable}>
+    <html lang="en-GB" className={geistSans.variable}>
       <body className="antialiased">
         {children}
+        <ContactBanner />
+        <Footer />
         <ScrollToTop />
+        <Analytics />
       </body>
     </html>
   );

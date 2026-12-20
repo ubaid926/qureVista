@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { services } from "../services/catalog";
 import BrandMark from "./BrandMark";
+import "./NavbarQuote.css";
 
 const navItems = [
   { id: "home", label: "Home", href: "/" },
@@ -24,8 +25,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (!isHome) return;
-
     const handleScroll = () => {
       setScrolled(window.scrollY > 0);
     };
@@ -36,18 +35,23 @@ export default function Header() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [isHome]);
+  }, []);
 
   return (
     <HeaderBar
       key={pathname}
       pathname={pathname}
+      overInnerHero={!isHome && !scrolled}
       useLightBar={!isHome || scrolled}
     />
   );
 }
 
-function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: boolean }) {
+function HeaderBar({ pathname, useLightBar, overInnerHero }: {
+  pathname: string;
+  useLightBar: boolean;
+  overInnerHero: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -87,7 +91,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
   return (
     <header
       onKeyDown={handleKeyDown}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${useLightBar
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${useLightBar && !overInnerHero
           ? "border-slate-200/80 bg-white shadow-sm"
           : "border-transparent bg-transparent"
         }`}
@@ -148,7 +152,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
             className={`${antonio.className} mx-auto max-w-[1120px] text-base font-bold uppercase tracking-[0.06em] lg:flex lg:items-center lg:gap-5 xl:gap-7 xl:text-lg`}
           >
             {navItems.map(({ id, label, href }) => {
-              const isActive = pathname === href;
+              const isActive = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
               const desktopColor = useLightBar
                 ? "lg:text-[#081437] lg:hover:text-[#4f8ef7]"
                 : "lg:text-white lg:hover:text-[#5787FF]";
@@ -161,7 +165,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
               const navLink = (
                 <Link
                   href={href}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive ? (pathname === href ? "page" : "location") : undefined}
                   onClick={closeMenu}
                   className={`flex min-h-11 items-center whitespace-nowrap rounded-md px-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#4f8ef7] lg:px-0 ${navColor}`}
                 >
@@ -213,7 +217,7 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
                     {services.map((service) => (
                       <li key={service.id}>
                         <Link
-                          href={`/services#${service.id}`}
+                          href={`/services/${service.id}`}
                           onClick={closeMenu}
                           className="flex min-h-11 items-center rounded-md px-3 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
                         >
@@ -225,13 +229,24 @@ function HeaderBar({ pathname, useLightBar }: { pathname: string; useLightBar: b
                 </li>
               );
             })}
-            <li className="my-2 lg:my-0">
+            <li className="my-2 flex pl-3 lg:my-0 lg:pl-4 xl:pl-2">
               <a
                 href="/contact/"
                 onClick={closeMenu}
-                className="flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#4f8ef7] px-5 text-[#081437] transition-colors hover:bg-[#8bb3ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
+                className={`navbar-quote${useLightBar ? "" : " navbar-quote-on-dark"}`}
               >
-                Get a Free Quote
+                GET A FREE QUOTE
+                <svg
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#5795FF"
+                  strokeWidth="2"
+                >
+                  <path d="M4 20 20 4M5 4h15v15" />
+                </svg>
               </a>
             </li>
           </ul>

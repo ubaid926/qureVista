@@ -3,83 +3,17 @@
 import { antonio } from "@/app/fonts";
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
-import type { PointerEvent } from "react";
+import { useId, useState } from "react";
 import { team } from "../team/members";
+import { useCardCarousel } from "./useCardCarousel";
 
 export default function Team() {
   const id = useId();
-  const galleryRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startScroll: number;
-  } | null>(null);
-
+  const carousel = useCardCarousel(team.length);
   const [activeInfo, setActiveInfo] = useState<number | null>(null);
-  const [activePage, setActivePage] = useState(0);
-  const [dragging, setDragging] = useState(false);
 
   const headingId = `${id}-heading`;
   const cutoutId = `${id}-cutout`;
-
-  function startDrag(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-
-    const gallery = event.currentTarget;
-    if (gallery.scrollWidth <= gallery.clientWidth) return;
-
-    // Let buttons receive normal clicks and let touch use native scrolling.
-    if (event.target instanceof Element && event.target.closest("button")) return;
-
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScroll: gallery.scrollLeft,
-    };
-
-    gallery.setPointerCapture(event.pointerId);
-    setDragging(true);
-  }
-
-  function moveDrag(event: PointerEvent<HTMLDivElement>) {
-    const drag = dragRef.current;
-    if (!drag || event.pointerId !== drag.pointerId) return;
-
-    event.currentTarget.scrollLeft =
-      drag.startScroll - (event.clientX - drag.startX);
-  }
-
-  function stopDrag(event: PointerEvent<HTMLDivElement>) {
-    if (dragRef.current?.pointerId !== event.pointerId) return;
-
-    dragRef.current = null;
-    setDragging(false);
-
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-  }
-
-  function updatePage() {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-
-    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-    setActivePage(maxScroll > 0 && gallery.scrollLeft >= maxScroll / 2 ? 1 : 0);
-  }
-
-  function goToPage(page: number) {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-
-    gallery.scrollTo({
-      left: page === 0 ? 0 : gallery.scrollWidth - gallery.clientWidth,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  }
 
   return (
     <section
@@ -132,38 +66,31 @@ export default function Team() {
 
         <div className="min-w-0">
           <div
-            ref={galleryRef}
-            role="region"
+            {...carousel.viewportProps}
+            id={`${id}-gallery`}
             aria-label="Team members"
-            tabIndex={0}
-            onScroll={updatePage}
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={stopDrag}
-            onPointerCancel={stopDrag}
-            onLostPointerCapture={stopDrag}
-            className={`select-none overflow-x-auto overscroll-x-contain pb-2 pr-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4f8ef7] [&::-webkit-scrollbar]:hidden ${
-              dragging ? "cursor-grabbing" : "cursor-grab"
-            }`}
+            className={`${carousel.viewportClass} pb-2 pr-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4f8ef7]`}
           >
-            <div className="flex w-max gap-8 lg:gap-12">
-              {team.map((member) => {
+            <div className={`${carousel.trackClass} [--card-gap:2rem] lg:[--card-gap:3rem]`} {...carousel.trackProps}>
+              {carousel.slots().map(({ slot, index, hidden }) => {
+                const member = team[index];
                 const isOpen = activeInfo === member.id;
-                const bioId = `${id}-bio-${member.id}`;
-                const { name, bio, profileLabel, photo } = member.homepage;
+                const bioId = `${id}-bio-${slot}`;
+                const { name, role, image, imageAlt, bio } = member;
 
                 return (
                   <article
-                    key={member.id}
+                    key={slot}
+                    inert={hidden}
                     className="grid shrink-0 grid-cols-[2rem_clamp(210px,65vw,265px)] gap-1"
                   >
-                    <div className="mb-2 flex rotate-180 items-center gap-2 self-end justify-self-center whitespace-nowrap text-sm [writing-mode:vertical-rl]">
+                    <div className="mb-2 flex rotate-180 items-center gap-2 self-end justify-self-end whitespace-nowrap text-sm [writing-mode:vertical-rl]">
                       <h3 className={`${antonio.className} font-bold uppercase text-[#081437]`}>
                         {name}
                       </h3>
                       <span aria-hidden="true" className="size-1 rounded-full bg-[#4f8ef7]" />
-                      <p className="font-normal text-slate-500">
-                        {member.role}
+                      <p className="max-h-[clamp(7rem,36vw,10.5rem)] font-normal leading-4 whitespace-normal text-slate-500">
+                        {role}
                       </p>
                     </div>
 
@@ -173,12 +100,12 @@ export default function Team() {
                         style={{ clipPath: `url("#${cutoutId}")` }}
                       >
                         <Image
-                          src={photo.src ?? member.image}
-                          alt={photo.src ? photo.alt : ""}
+                          src={image}
+                          alt={imageAlt}
                           fill
                           sizes="(max-width: 323px) 210px, (max-width: 407px) 65vw, 265px"
                           draggable={false}
-                          className="pointer-events-none h-full w-full object-cover object-center grayscale motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                          className="pointer-events-none h-full w-full origin-top object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                         />
 
                         <div
@@ -195,7 +122,7 @@ export default function Team() {
 
                       <button
                         type="button"
-                        aria-label={profileLabel}
+                        aria-label={`View ${name}'s profile`}
                         aria-expanded={isOpen}
                         aria-controls={bioId}
                         aria-describedby={bioId}
@@ -204,7 +131,7 @@ export default function Team() {
                             current === member.id ? null : member.id,
                           )
                         }
-                        className="absolute bottom-[2.5%] right-[3%] grid aspect-square w-[23%] cursor-pointer place-items-center rounded-full bg-slate-100 text-[#081437] transition-colors hover:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
+                        className="absolute bottom-[2.5%] right-[3%] grid aspect-square w-[23%] place-items-center rounded-full bg-slate-100 text-[#081437] transition-colors hover:bg-[#4f8ef7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8ef7]"
                       >
                         <svg
                           aria-hidden="true"
@@ -227,19 +154,20 @@ export default function Team() {
           </div>
 
           <div className="mt-2 flex justify-center gap-1 pr-6">
-            {[0, 1].map((page) => (
+            {team.map((member, index) => (
               <button
-                key={page}
+                key={member.id}
                 type="button"
-                onClick={() => goToPage(page)}
-                aria-label={page === 0 ? "Scroll to first team members" : "Scroll to last team members"}
-                aria-current={activePage === page ? "true" : undefined}
+                onClick={() => carousel.goTo(index)}
+                aria-label={`Go to ${member.name}`}
+                aria-controls={`${id}-gallery`}
+                aria-current={carousel.index === index ? "true" : undefined}
                 className="grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#4f8ef7]"
               >
                 <span
                   aria-hidden="true"
                   className={`size-3 rounded-full border border-[#4f8ef7] ${
-                    activePage === page ? "bg-[#4f8ef7]" : "bg-transparent"
+                    carousel.index === index ? "bg-[#4f8ef7]" : "bg-transparent"
                   }`}
                 />
               </button>

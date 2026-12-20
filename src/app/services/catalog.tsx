@@ -23,7 +23,7 @@ export const services = [
       "Print-ready business cards, letterheads, envelopes, and stationery that carry your brand across everyday materials.",
     homepage: {
       description:
-        "Print-ready business cards, letterheads, envelopes and stationery that carry your brand across every everyday material.",
+        "Print-ready business cards, letterheads, envelopes and stationery that carry your brand across everyday materials.",
       arrowLabel: "Learn more about business cards and stationery",
     },
     icon: (

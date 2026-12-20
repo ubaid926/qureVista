@@ -40,32 +40,40 @@ body {
   will-change: transform;
 }
 
-@keyframes clients-slide {
-  0%, 9.375% {
-    transform: translateX(0);
+.tools-track {
+  display: flex;
+  min-width: 56rem;
+  animation: tools-scroll 25s linear infinite;
+}
+
+.tools-sequence {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+  flex: 0 0 50%;
+}
+
+.tools-strip:hover .tools-track {
+  animation-play-state: paused;
+}
+
+/* Advance by two identical sequences, including on narrow screens. */
+@keyframes tools-scroll {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-track {
+    min-width: 0;
+    animation: none;
+    justify-content: center;
   }
-  12.5%, 21.875% {
-    transform: translateX(calc(-1 * var(--logo-step)));
+
+  .tools-sequence {
+    flex-basis: min(100%, 48rem);
   }
-  25%, 34.375% {
-    transform: translateX(calc(-2 * var(--logo-step)));
-  }
-  37.5%, 46.875% {
-    transform: translateX(calc(-3 * var(--logo-step)));
-  }
-  50%, 59.375% {
-    transform: translateX(calc(-4 * var(--logo-step)));
-  }
-  62.5%, 71.875% {
-    transform: translateX(calc(-5 * var(--logo-step)));
-  }
-  75%, 84.375% {
-    transform: translateX(calc(-6 * var(--logo-step)));
-  }
-  87.5%, 96.875% {
-    transform: translateX(calc(-7 * var(--logo-step)));
-  }
-  100% {
-    transform: translateX(calc(-8 * var(--logo-step)));
+
+  .tools-sequence[aria-hidden] {
+    display: none;
   }
 }

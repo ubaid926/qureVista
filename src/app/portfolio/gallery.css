@@ -1,0 +1,66 @@
+.portfolio-gallery button {
+  cursor: pointer;
+}
+
+.portfolio-gallery button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+html:has(.portfolio-preview[open]) {
+  overflow: hidden;
+}
+
+.portfolio-preview {
+  width: min(92vw, 980px);
+  padding: 6px;
+}
+
+.portfolio-preview::backdrop {
+  background: rgb(4 11 32 / 96%);
+}
+
+.portfolio-preview button {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #8bb3ff;
+  border-radius: 50%;
+  font: 26px/1 sans-serif;
+}
+
+.portfolio-preview button:hover {
+  background: #081437;
+}
+
+@keyframes project-arrival {
+  from { transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-gallery li {
+    animation: project-arrival 300ms ease-out;
+  }
+
+  .portfolio-gallery li img {
+    transition: transform 350ms ease;
+  }
+
+  .portfolio-gallery li button:is(:hover, :focus-visible) img {
+    transform: scale(1.025);
+  }
+
+  .portfolio-preview {
+    transform: translateY(18px) scale(.97);
+    transition: transform 220ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+
+  .portfolio-preview[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .portfolio-preview[open] { transform: translateY(18px) scale(.97); }
+  }
+}
+

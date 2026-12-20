@@ -1,3 +1,5 @@
+import { staticSeo } from "./seo";
+import { BusinessSchema } from "./components/JsonLd";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -8,14 +10,16 @@ import Showreel from "./components/Showreel";
 import Testimonials from "./components/Testimonials";
 import Blog from "./components/Blog";
 import Clients from "./components/Clients";
-import Footer from "./components/Footer";
 import SectionDivider from "./components/SectionDivider";
+
+export const metadata = staticSeo("/");
 
 export default function Home() {
   return (
     <>
       <Header />
       <main>
+        <BusinessSchema />
         <Hero />
         <About />
         <SectionDivider compact />
@@ -26,11 +30,9 @@ export default function Home() {
         <Team />
         <Showreel />
         <Testimonials />
-        <SectionDivider paddingClassName="py-0.5 sm:py-[3px] lg:py-1" />
         <Blog />
         <Clients />
       </main>
-      <Footer />
     </>
   );
 }

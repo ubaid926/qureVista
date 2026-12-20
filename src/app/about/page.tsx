@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { staticSeo } from "../seo";
 import { antonio } from "@/app/fonts";
 import Link from "next/link";
 import Header from "../components/Header";
-import Footer from "../components/Footer";
+import InnerPageHero from "../components/InnerPageHero";
 
-export const metadata: Metadata = {
-  title: "About Qure Vista | Graphic Design Studio",
-  description:
-    "Get to know Qure Vista, a graphic design studio for brand identity, packaging, print, and digital campaigns.",
-};
+export const metadata = staticSeo("/about");
 
 const processSteps = [
   {
@@ -32,7 +28,8 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main className="bg-white pt-[72px] text-[#081437] lg:pt-20">
+      <main className="bg-white text-[#081437]">
+        <InnerPageHero title="About Us" />
         <section
           aria-labelledby="about-title"
           className="mx-auto grid max-w-[1164px] gap-6 px-4 py-10 sm:gap-8 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:py-20 xl:gap-16 xl:py-24"
@@ -42,12 +39,12 @@ export default function AboutPage() {
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4f8ef7]" />
               About Qure Vista
             </p>
-            <h1
+            <h2
               id="about-title"
               className="max-w-[18ch] text-balance text-[clamp(2rem,6.7vw,3.75rem)] font-bold uppercase leading-[1.08] tracking-tight [overflow-wrap:anywhere] lg:text-[clamp(3.25rem,5.7vw,5rem)]"
             >
               Design that makes your <span className="text-[#326bc6]">brand recognisable</span>
-            </h1>
+            </h2>
           </div>
 
           <div className="min-w-0 max-w-[60ch] space-y-4 text-base leading-relaxed text-neutral-600 sm:text-lg">
@@ -90,7 +87,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

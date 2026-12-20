@@ -1,0 +1,61 @@
+.navbar-quote {
+  --motion: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --hover: #326bc6;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 1.15em;
+  line-height: 1;
+  letter-spacing: 0.045em;
+  color: #081437;
+  transition: color var(--motion);
+}
+
+/* The mobile menu and sticky header both have a white background. */
+@media (min-width: 64rem) {
+  .navbar-quote-on-dark {
+    color: white;
+    --hover: #5795ff;
+  }
+}
+
+.navbar-quote::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% + 0.5em + 6px);
+  height: 3px;
+  background: linear-gradient(90deg, #5795ff 40%, #b6d3ff 50%, #5795ff 60%) 100% 0 / 300% 100%;
+  transition: background-position var(--motion);
+}
+
+.navbar-quote svg {
+  flex: none;
+  transition: transform var(--motion);
+}
+
+.navbar-quote:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.navbar-quote:is(:hover, :focus-visible) {
+  color: var(--hover);
+}
+
+.navbar-quote:is(:hover, :focus-visible) svg {
+  transform: translate(4px, -4px);
+}
+
+.navbar-quote:is(:hover, :focus-visible)::after {
+  background-position: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-quote, .navbar-quote svg, .navbar-quote::after {
+    transition: none;
+  }
+}

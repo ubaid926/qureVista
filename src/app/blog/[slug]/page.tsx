@@ -1,77 +1,159 @@
+import { absolute, pageSeo } from "../../seo";
 import type { Metadata } from "next";
 import { antonio } from "@/app/fonts";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import Footer from "../../components/Footer";
+import { notFound, permanentRedirect } from "next/navigation";
 import Header from "../../components/Header";
-import { posts } from "../posts";
+import InnerPageHero from "../../components/InnerPageHero";
+import { news } from "../news";
+import { articles, relatedArticles } from "../catalog";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
 function getPost(slug: string) {
-  const post = posts.find((entry) => entry.slug === slug);
+  const replacement = articles.find(article => article.previousSlug === slug && article.publication);
+  if (replacement) permanentRedirect(`/blog/${replacement.slug}`);
+  const post = articles.find(article => article.slug === slug);
   if (!post) notFound();
   return post;
 }
 
 export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
+  // Resolve known unpublished URLs before streaming so they return HTTP 404.
+  return news.flatMap(({ slug, previousSlug }) => [{ slug }, { slug: previousSlug }]);
 }
 
 export const instant = false;
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return {
-    title: `${post.title} | Qure Vista`,
-    description: post.summary,
-  };
+  const { publication, description, image, imageAlt } = post;
+  const title = post.title.length <= 47 ? post.title + " | Qure Vista" : post.title;
+  return pageSeo(`/blog/${post.slug}`, title, description, {
+    index: !!publication, article: publication, image: image.src, alt: imageAlt,
+  });
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const post = getPost((await params).slug);
+  const { publication } = post;
+  const related = relatedArticles(post);
+  const jsonLd = publication && {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    articleSection: post.category,
+    author: { "@type": "Person", name: publication.author },
+    publisher: { "@type": "Organization", "@id": absolute("/#organisation"), name: "Qure Vista", logo: absolute("/qurevista-logo.png") },
+    datePublished: publication.datePublished,
+    image: absolute(post.image.src),
+    mainEntityOfPage: absolute(`/blog/${post.slug}`),
+  };
 
   return (
     <>
       <Header />
-      <main className="bg-white px-4 pt-[72px] text-[#081437] sm:px-8 lg:pt-20">
-        <article className="mx-auto max-w-4xl py-8 sm:py-12 lg:py-16">
-          <Link
-            href="/blog"
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-[#2456a3] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#326bc6]"
-          >
-            <span aria-hidden="true">←</span> Back to blog
-          </Link>
-          <p className={`${antonio.className} mt-5 text-sm font-bold uppercase tracking-wide text-[#326bc6]`}>{post.category}</p>
-          <h1 className={`${antonio.className} mt-3 text-balance text-[clamp(2.25rem,7vw,4.75rem)] font-bold uppercase leading-[1.1] tracking-tight [overflow-wrap:anywhere]`}>
-            {post.title}
-          </h1>
-          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-neutral-600">{post.summary}</p>
-
-          <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-xl bg-[#081437] sm:mt-8 sm:aspect-[21/9]">
+      <main className="bg-white text-[#081437]">
+        <InnerPageHero title={post.title} parent="Blog" />
+        <article lang="en-GB" className="mx-auto max-w-[1200px] px-5 sm:px-8">
+          {jsonLd && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+          )}
+          <header className="grid items-center gap-7 border-b border-slate-200 pt-3 pb-9 lg:grid-cols-2 lg:gap-12 lg:pt-7 lg:pb-14">
+            <div>
+              <p className={`${antonio.className} flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#2456a3]`}>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4f8ef7]" />
+                {post.category}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-600">
+                {publication ? (
+                  <>
+                    <span>By {publication.author}</span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={publication.datePublished}>{publication.displayDate}</time>
+                  </>
+                ) : post.draft && (
+                  <>
+                    <span className="rounded-full bg-blue-50 px-3 py-1 font-medium text-[#2456a3]">Draft preview</span>
+                    <span>Author pending</span>
+                    <span>Publication date pending</span>
+                  </>
+                )}
+              </div>
+            </div>
             <Image
               src={post.image}
-              alt=""
-              fill
-              sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
-              className="object-cover grayscale"
+              alt={post.imageAlt}
+              loading="lazy"
+              sizes="(min-width: 1200px) 544px, (min-width: 1024px) 46vw, 100vw"
+              className="h-auto w-full rounded-2xl sm:rounded-3xl"
             />
-          </div>
+          </header>
 
-          <div className="mt-8 max-w-[65ch] space-y-7 sm:mt-10">
-            {post.sections.map(({ heading, body }) => (
-              <div key={heading}>
-                <h2 className={`${antonio.className} text-2xl font-bold uppercase leading-tight sm:text-3xl`}>{heading}</h2>
-                <p className="mt-3 leading-relaxed text-neutral-700 sm:text-lg">{body}</p>
-              </div>
-            ))}
+          <div className="grid items-start gap-10 py-10 sm:py-14 lg:grid-cols-[16rem_minmax(0,43rem)] lg:justify-between lg:gap-14 lg:py-16">
+            <nav aria-label="In this article" className="hidden lg:sticky lg:top-28 lg:block">
+              <p className={`${antonio.className} text-xl font-bold uppercase`}>In this article</p>
+              <ol className="mt-5 space-y-4 border-l-2 border-[#4f8ef7] pl-5 text-sm leading-normal text-slate-600">
+                {post.sections.map(({ heading }, index) => (
+                  <li key={heading}>
+                    <a href={`#section-${index + 1}`} className="transition-colors hover:text-[#2456a3] hover:underline">{heading}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <div className="mx-auto max-w-[43rem] text-base leading-[1.8] text-slate-700 sm:text-lg">
+              <p className="text-xl leading-relaxed text-[#081437] sm:text-2xl">{post.intro}</p>
+              {post.sections.map(({ heading, paragraphs, subheading, details, bullets }, index) => (
+                <section key={heading} id={`section-${index + 1}`} className="mt-10 scroll-mt-28 space-y-5">
+                  <h2 className={`${antonio.className} text-3xl font-bold uppercase leading-tight text-[#081437] sm:text-4xl`}>{heading}</h2>
+                  {paragraphs.map(text => <p key={text}>{text}</p>)}
+                  {subheading && (
+                    <h3 className={`${antonio.className} pt-2 text-2xl font-bold leading-snug text-[#2456a3]`}>{subheading}</h3>
+                  )}
+                  {details?.map(text => <p key={text}>{text}</p>)}
+                  {bullets && (
+                    <ul className="list-disc space-y-3 rounded-2xl bg-slate-50 py-6 pr-6 pl-10 marker:text-[#326bc6]">
+                      {bullets.map(text => <li key={text}>{text}</li>)}
+                    </ul>
+                  )}
+                </section>
+              ))}
+              <Link href="/blog" className={`${antonio.className} mt-10 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#4f8ef7] px-7 text-base font-bold uppercase text-[#081437] transition-colors hover:bg-[#8bb3ff]`}>
+                <span aria-hidden="true">←</span> Back to All Articles
+              </Link>
+            </div>
           </div>
         </article>
+
+        {related.length > 0 && <section aria-labelledby="related-title" className="bg-slate-50">
+          <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-14">
+            <h2 id="related-title" className={`${antonio.className} text-4xl font-bold uppercase sm:text-5xl`}>
+              Related <span className="text-[#326bc6]">Articles</span>
+            </h2>
+            <div className="mt-7 grid gap-8 lg:grid-cols-2">
+              {related.map(article => (
+                <Link
+                  key={article.slug}
+                  href={`/blog/${article.slug}`}
+                  className="group grid grid-cols-[35%_1fr] items-center gap-4 rounded-xl sm:gap-6"
+                >
+                  <Image src={article.image} alt={article.imageAlt} sizes="(min-width: 1024px) 200px, 35vw" className="h-auto w-full rounded-xl" />
+                  <div>
+                    <p className="text-sm text-[#2456a3]">{article.category}</p>
+                    <h3 className={`${antonio.className} mt-1 text-xl font-bold uppercase leading-tight transition-colors group-hover:text-[#326bc6] sm:text-2xl`}>
+                      {article.title} <span aria-hidden="true">↗</span>
+                    </h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>}
       </main>
-      <Footer />
     </>
   );
 }

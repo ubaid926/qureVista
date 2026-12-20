@@ -1,5 +1,6 @@
 import { antonio } from "@/app/fonts";
 import Image from "next/image";
+import Link from "next/link";
 import { useId } from "react";
 import clientMeetingImage from "@/assets/graphic-design-agency-client-meeting.webp";
 import { phoneHref, phoneNumber } from "../contact/contactDetails";
@@ -49,12 +50,12 @@ export default function About() {
           <div
           className={`${antonio.className} mt-4 flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:gap-4`}
           >
-            <a
-              href="/services/"
+            <Link
+              href="/services"
               className="inline-flex min-h-14 min-w-[151px] items-center justify-center rounded-full bg-[#4f8ef7] px-7 font-bold uppercase text-black transition-colors hover:bg-[#6da2fa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f8ef7]"
             >
               Our Services
-            </a>
+            </Link>
 
             <a
               href={phoneHref}
@@ -82,7 +83,7 @@ export default function About() {
         <div className="relative aspect-[451/420] w-full max-w-[451px] overflow-hidden rounded-xl sm:justify-self-center lg:justify-self-end">
           <Image
             src={clientMeetingImage}
-            alt="Qure Vista designer shaking hands with a client after a branding project"
+            alt="Two people shaking hands across a design studio desk"
             fill
             sizes="(max-width: 482px) calc(100vw - 32px), 451px"
             className="object-cover"

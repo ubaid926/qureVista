@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import portfolioImage from "@/assets/portfolioImage.jpeg";
-import portfolioImage2 from "@/assets/portfolioImage2.jpeg";
 import foodPromotions from "@/assets/restaurant-social-media-design.webp";
 import lindenHousePrint from "@/assets/restaurant-menu-print-design.webp";
 import socialCampaigns from "@/assets/social-media-campaign-design.webp";
@@ -33,7 +32,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: "Social Media Design",
     title: "Restaurant Promotions",
     description:
-      "Mouth-watering social media posts for pizza, burgers, desserts and noodles that drive orders and engagement.",
+      "Social media posts featuring pizza, burgers, desserts and noodles, with clear prices and ordering prompts.",
     image: foodPromotions,
     alt: "Restaurant social media post designs for pizza, burger and dessert promotions",
     caseStudy: { url: "/portfolio/restaurant-promotions/", available: false },
@@ -89,7 +88,7 @@ export const projects = [
     id: 4,
     category: "Social Media",
     title: "Campaign Graphics",
-    image: portfolioImage2.src,
+    image: foodPromotions.src,
     description:
       "A campaign concept with matching post, story, and ad layouts that keep the main message clear across formats.",
   },
