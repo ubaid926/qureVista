@@ -20,7 +20,9 @@ export function absolute(path: string) {
 }
 
 export const businessDescription = "UK graphic design agency creating logos, brand identities, packaging, social media and print designs.";
-export const shareImage = "/qure-vista-share.png";
+// Social previews need absolute URLs even before a canonical domain is configured.
+const socialOrigin = siteUrl ?? "https://qurevista.netlify.app";
+export const shareImage = "/images/qure-vista-social-preview-v2.png";
 
 type Options = {
   index?: boolean;
@@ -30,20 +32,24 @@ type Options = {
 };
 
 export function pageSeo(path: string, title: string, description: string, options: Options = {}): Metadata {
-  const url = absolute(path);
-  const image = absolute(options.image ?? shareImage);
-  const images = image ? [{ url: image, alt: options.alt ?? "Qure Vista graphic design agency logo" }] : [];
+  const canonical = absolute(path);
+  const url = new URL(path, socialOrigin).href;
+  const image = {
+    url: new URL(options.image ?? shareImage, socialOrigin).href,
+    alt: options.alt ?? "Qure Vista graphic design agency logo",
+  };
+  const ogImage = options.image ? image : { ...image, width: 1200, height: 630, type: "image/png" };
   const article = options.article;
   return {
     title, description,
     robots: { index: live && options.index !== false, follow: live },
-    alternates: url ? { canonical: url } : undefined,
+    alternates: canonical ? { canonical } : undefined,
     authors: article ? [{ name: article.author }] : undefined,
     openGraph: {
       ...(article ? { type: "article", publishedTime: article.datePublished, authors: [article.author] } : { type: "website" }),
-      siteName: companyName, locale: "en_GB", title, description, url, images,
+      siteName: companyName, locale: "en_GB", title, description, url, images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
