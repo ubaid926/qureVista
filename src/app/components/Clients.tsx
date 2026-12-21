@@ -30,12 +30,12 @@ export default function ToolsStrip() {
             {tools.map(({ file, alt }) => (
               <Image
                 key={file}
-                src={`/assets/tools/${file}.svg`}
+                src={`/assets/tools/themed/${file}.svg`}
                 alt={sequence === 0 ? alt : ""}
                 width={256}
-                height={file === "figma" ? 384 : 250}
+                height={256}
                 loading="lazy"
-                className="h-12 w-auto sm:h-14 lg:h-16"
+                className="size-12 rounded-[17%] bg-[#5795FF] transition-[background-color,scale] duration-300 ease-in-out hover:bg-[#081437] motion-safe:hover:scale-[1.08] motion-reduce:transition-none sm:size-14 lg:size-16"
               />
             ))}
           </div>

@@ -121,7 +121,7 @@ export default function ShowreelContent({
               className={`${antonio.className} pointer-events-none w-max select-none whitespace-nowrap text-[clamp(4.5rem,21vw,8rem)] font-bold uppercase leading-none tracking-[-0.055em] text-white/55 sm:text-[clamp(6rem,16vw,16rem)]`}
               style={{ transform: "translate3d(var(--title-x, 0px), 0, 0)" }}
             >
-              Videos
+              Studio
             </p>
 
             <h2

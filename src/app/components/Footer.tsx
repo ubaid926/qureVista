@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { antonio } from "@/app/fonts";
-import { address, businessHours, companyName, email, phoneHref, phoneNumber } from "../contact/contactDetails";
+import { address, companyName, email, phoneHref, phoneNumber } from "../contact/contactDetails";
 import { services } from "../services/catalog";
 import BrandMark from "./BrandMark";
 import SocialLinks from "./SocialLinks";
@@ -23,7 +23,6 @@ const contact = [
   { icon: "M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0", text: address },
   { icon: "M3 4q0-1 2-1h3l2 5-3 2q2 5 7 7l2-3 5 2v3q0 2-2 2C11 21 3 13 3 4Z", text: phoneNumber, href: phoneHref },
   { icon: "M2 5h20v14H2z M2 6l10 8 10-8", text: email, href: `mailto:${email}` },
-  { icon: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2", text: businessHours },
 ];
 
 function FooterNav({ title, links }: { title: string; links: string[][] }) {

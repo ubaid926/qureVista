@@ -1,0 +1,17 @@
+.studio-slideshow img[aria-hidden="true"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-slideshow img {
+    /* Keep the two fading photos at full combined brightness. */
+    mix-blend-mode: plus-lighter;
+    /* Reset the zoom only after the outgoing photo is invisible. */
+    transition: transform 0s 1.2s;
+  }
+
+  .studio-slideshow[data-ready="true"] img[aria-hidden="false"] {
+    transform: scale(1.05);
+    transition: transform 5s linear;
+  }
+}
